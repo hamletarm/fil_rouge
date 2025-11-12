@@ -1,0 +1,125 @@
+<header class="navbar">
+<div class="container">
+<a href="/" class="logo">
+  <img src="/image/mainlogo1.png" alt="Logo Les Éclaireurs Solidaires">
+  <span>Les Éclaireurs Solidaires</span>
+</a>
+<nav>
+<ul>
+<li><a href="/">Accueil</a></li>
+<li><a href="/missions">Missions</a></li>
+<li><a href="/projects">Projets</a></li>
+<% if (typeof user !== 'undefined' && user) { %>
+ <!-- Авторизованный пользователь -->
+<li class="user-greeting">
+Bonjour, <%= user.surname || user.name || 'Utilisateur' %> !
+</li>
+<li><a href="/auth/logout" class="logout-btn">Déconnexion</a></li>
+<% } else { %>
+ <!-- Неавторизованный пользователь -->
+<li><a href="/auth/signin" class="login-btn">Connexion</a></li>
+<li><a href="/auth/signup" class="signup-btn">Inscription</a></li>
+<% } %>
+</ul>
+</nav>
+</div>
+</header>
+
+<style>
+/* Стили добавлены в EJS... */
+.navbar {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+.navbar .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 2rem;
+  max-width: 1200px; 
+  margin: 0 auto;
+}
+
+
+
+.navbar .logo {
+  font-size: 2.0rem; /* <-- СТАЛО БОЛЬШЕ (было 1.5rem) */
+  font-weight: 700;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem; 
+  text-decoration: none;
+}
+
+
+.navbar .logo img {
+  height: 70px; 
+  width: auto;
+}
+
+.navbar ul {
+ list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+.navbar a {
+  text-decoration: none;
+  color: #ffffff;
+  transition: color 0.3s ease;
+  padding: 0.5rem 0;
+  font-size: 1.1rem;
+}
+.navbar a:hover {
+  color: #667eea;
+}
+
+/* --- Анимация приветствия --- */
+.user-greeting {
+  opacity: 0;
+  animation: fadeIn 1s ease-in-out forwards;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Кнопки действий --- */
+.login-btn, .signup-btn {
+  padding: 8px 15px;
+  border-radius: 5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+}
+
+.login-btn:hover {
+  opacity: 0.9;
+  box-shadow: 0 4px 10px rgba(118, 75, 162, 0.3);
+}
+
+.signup-btn:hover {
+  opacity: 0.9;
+  box-shadow: 0 4px 10px rgba(118, 75, 162, 0.3);
+}
+
+/* --- Кнопка выхода --- */
+.logout-btn {
+  color: #cc0000;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+.logout-btn:hover {
+  color: #ff4444;
+}
+</style>

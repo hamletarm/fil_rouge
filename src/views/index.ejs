@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <%- include('partials/_head') %>
+    <title>Les Éclaireurs Solidaires - Accueil</title>
+</head>
+
+<body class="homepage">
+
+    <%- include('partials/_header') %>
+
+    <main>
+
+        <section class="hero" id="accueil">
+          <div class="hero-bg-image"></div>
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <div class="hero-card">
+              <h1 class="hero-title">Qui sommes-nous ?</h1>
+              <p class="hero-subtitle">
+                Éclaireurs Solidaires est une association à but non lucratif qui réunit des jeunes engagés,
+                des bénévoles et des citoyens solidaires autour de projets humains, éducatifs et culturels.
+              </p>
+              <div class="search-container">
+                <input type="text" class="search-input" placeholder="Recherche ta mission">
+                <button class="search-btn">🔍</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="info-section" id="about">
+          <div class="info-container">
+            <div class="info-image">
+              <img src="/image/67EEE206-F002-4D95-8516-6B0A5447DFBA.png" alt="Les Éclaireurs Solidaires">
+            </div>
+            <div class="info-content">
+              <p class="info-text">
+                Les Éclaireurs Solidaires est une association loi 1901 à but non lucratif, engagée pour la
+                solidarité, l'inclusion sociale et le soutien aux personnes en situation de précarité.
+              </p>
+              <p class="info-text">
+                Nous organisons des actions éducatives, culturelles et humanitaires pour favoriser le
+                vivre-ensemble et l'entraide.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="missions" id="missions">
+          <div class="missions-container">
+            <h2 class="missions-title">Missions récentes</h2>
+            <div class="missions-grid">
+        
+              <div class="mission-card">
+                <div class="mission-image">
+                  <img src="/image/67EEE206-F002-4D95-8516-6B0A5447DFBA.png" alt="Mission Lyon">
+                </div>
+                <div class="mission-info">
+                  <div class="mission-details">
+                    <span class="mission-location">Lyon</span>
+                    <span class="mission-date">10 mai 2025</span>
+                  </div>
+                  <button class="mission-btn">En savoir plus</button>
+                </div>
+              </div>
+        
+              <div class="mission-card">
+                <div class="mission-image">
+                  <img src="/image/370C43FE-2450-48B3-8377-AA439CC51744.png" alt="Mission Grenoble">
+                </div>
+                <div class="mission-info">
+                  <div class="mission-details">
+                    <span class="mission-location">Grenoble</span>
+                    <span class="mission-date">20 mai 2025</span>
+                  </div>
+                  <button class="mission-btn">En savoir plus</button>
+                </div>
+              </div>
+        
+              <div class="mission-card">
+                <div class="mission-image">
+                  <img src="/image/unnamed.png" alt="Mission Valence">
+                </div>
+                <div class="mission-info">
+                  <div class="mission-details">
+                    <span class="mission-location">Valence</span>
+                    <span class="mission-date">30 juin 2025</span>
+                  </div>
+                  <button class="mission-btn">En savoir plus</button>
+                </div>
+              </div>
+        
+            </div>
+          </div>
+        </section>
+
+    </main>
+    <%- include('partials/_footer') %>
+
+</body>
+</html>

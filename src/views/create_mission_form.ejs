@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <%- include('partials/_head') %>
+    <title>Créer une nouvelle mission</title>
+</head>
+<body>
+    <%- include('partials/_header') %>
+
+    <main>
+        <div class="auth-container">
+            <div class="auth-card">
+                <h1>Créer une nouvelle mission</h1>
+                <form action="/missions/create" method="POST">
+                    <div class="form-group">
+                        <label for="title">Titre de la mission</label>
+                        <input type="text" id="title" name="title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Description complète</label>
+                        <textarea id="description" name="description" rows="5" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="date_mission">Date de la mission</label>
+                        <input type="datetime-local" id="date_mission" name="date_mission" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="location">Lieu précis</label>
+                        <input type="text" id="location" name="location" placeholder="Ex: Centre social, Paris" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="image_url">URL de l'image</label>
+                        <input type="text" id="image_url" name="image_url" placeholder="Ex: /image/mission1.jpg" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="city">ID de la ville</label>
+                        <input type="number" id="city" name="city" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="category">ID de la catégorie</label>
+                        <input type="number" id="category" name="category" required>
+                    </div>
+                    
+                    <button type="submit">Créer la mission</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <%- include('partials/_footer') %>
+</body>
+</html>

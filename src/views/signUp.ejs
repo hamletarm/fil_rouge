@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    
+    <%- include('partials/_head') %>
+    <title>Inscription - Les Éclaireurs Solidaires</title>
+</head>
+<body>
+
+    
+    <%- include('partials/_header') %>
+
+    
+    <main>
+        <div class="auth-container">
+            <div class="auth-card">
+                <h1>Inscription</h1>
+
+                <% if (typeof error !== 'undefined' && error) { %>
+                    <div class="error">⚠️ <%= error %></div>
+                <% } %>
+
+                <form action="/auth/signup" method="POST">
+                    <div class="form-group">
+                        <label for="surname">Nom de famille</label>
+                        <input type="text" id="surname" name="surname" placeholder="Dupont" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="name">Prénom</label>
+                        <input type="text" id="name" name="name" placeholder="Jean" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Adresse email</label>
+                        <input type="email" id="email" name="email" placeholder="jean.dupont@exemple.fr" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Téléphone</label>
+                        <input type="text" id="phone" name="phone" placeholder="+33 6 12 34 56 78">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="city">Ville</label>
+                        <select id="city" name="city" required>
+                            <option value="">-- Choisir une ville --</option>
+                            <% if (typeof cities !== 'undefined' && cities) { %>
+                                <% cities.forEach(c => { %>
+                                    <option value="<%= c.id %>"><%= c.name %></option>
+                                <% }) %>
+                            <% } %>
+                        </select>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="role">Rôle souhaité</label>
+                        <select id="role" name="role" required>
+                            <option value="1" selected>Utilisateur (User)</option>
+                            <option value="2">Administrateur (Admin)</option>
+                        </select>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="password">Mot de passe</label>
+                        <input type="password" id="password" name="password" placeholder="Minimum 6 caractères" required minlength="6">
+                    </div>
+
+                    <button type="submit">Créer mon compte</button>
+                </form>
+
+                <div class="links">
+                    <p>Déjà un compte ? <a href="/auth/signin">Se connecter</a></p>
+                    <p><a href="/">← Retour à l'accueil</a></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    
+    <%- include('partials/_footer') %>
+
+</body>
+</html>

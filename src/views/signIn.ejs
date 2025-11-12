@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <%- include('partials/_head') %>
+    <title>Connexion - Les Éclaireurs Solidaires</title>
+</head>
+<body>
+
+    <%- include('partials/_header') %>
+
+    <main>
+        <div class="auth-container">
+            <div class="auth-card">
+                <h1>Se connecter</h1>
+
+                <% if (typeof error !== 'undefined' && error) { %>
+                    <div class="error">⚠️ <%= error %></div>
+                <% } %>
+                <% if (typeof successMessage !== 'undefined' && successMessage) { %>
+                    <div class="success"><%= successMessage %></div>
+                <% } %>
+
+                <form action="/auth/signin" method="POST">
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Mot de passe:</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+
+                    <button type="submit">Se connecter</button>
+                </form>
+
+                <div class="links">
+                    <p>Pas encore de compte? <a href="/auth/signup">S'inscrire</a></p>
+                    <p><a href="/">Retour à l'accueil</a></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <%- include('partials/_footer') %>
+
+</body>
+</html>

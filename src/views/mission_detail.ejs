@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <%- include('partials/_head') %>
+    <title><%= mission.title %> - Les Éclaireurs Solidaires</title>
+</head>
+<body>
+    <%- include('partials/_header') %>
+
+    <main>
+        <div class="missions-page-container">
+            <div class="mission-details-card">
+                <h1><%= mission.title %></h1>
+                <div class="mission-meta">
+                    <span><strong>Lieu :</strong> <%= mission.city_id %></span> <span><strong>Début :</strong> <%= new Date(mission.date_debut).toLocaleDateString('fr-FR') %></span>
+                    <span><strong>Fin :</strong> <%= new Date(mission.date_fin).toLocaleDateString('fr-FR') %></span>
+                </div>
+                <hr>
+                <div class="mission-description">
+                    <p><%= mission.description %></p>
+                </div>
+                
+                <div class="mission-actions">
+                    <a href="/missions/<%= mission.mission_id %>/edit" class="btn-edit">Modifier</a>
+                    <form action="/missions/delete/<%= mission.mission_id %>" method="POST" style="display: inline;" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cette mission ?');">
+                        <button type="submit" class="btn-delete">Supprimer</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <%- include('partials/_footer') %>
+</body>
+</html>

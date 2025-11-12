@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <%- include('partials/_head') %>
+    <title>Nos Projets - Les Éclaireurs Solidaires</title>
+</head>
+<body>
+
+    <%- include('partials/_header') %>
+
+    <main>
+        <div class="projects-page-container">
+            
+            <div class="projects-header">
+                <h1>Nos Projets</h1>
+                <p>Découvrez nos initiatives à long terme et l'impact que nous créons ensemble.</p>
+            </div>
+
+            <div class="projects-grid">
+                
+                <div class="project-card">
+                    <div class="project-card-image">
+                        <img src="/image/67EEE206-F002-4D95-8516-6B0A5447DFBA.png" alt="Soutien Alimentaire">
+                    </div>
+                    <div class="project-card-content">
+                        <span class="project-status" data-status="En cours">En cours</span>
+                        <h3 class="project-card-title">Soutien Alimentaire Lyon</h3>
+                        <p class="project-card-description">
+                            Chaque semaine, nous distribuons des repas chauds et des paniers alimentaires aux personnes dans le besoin.
+                        </p>
+                        <div class="project-stats">
+                            <span><strong>+1000</strong> repas distribués</span>
+                        </div>
+                        <a href="/projects/1" class="project-card-btn">Découvrir le projet</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-card-image">
+                        <img src="/image/370C43FE-2450-48B3-8377-AA439CC51744.png" alt="Éducation Pour Tous">
+                    </div>
+                    <div class="project-card-content">
+                        <span class="project-status" data-status="Terminé">Terminé</span>
+                        <h3 class="project-card-title">Éducation Pour Tous</h3>
+                        <p class="project-card-description">
+                            Un programme de soutien scolaire qui a aidé plus de 50 enfants à améliorer leurs résultats.
+                        </p>
+                        <div class="project-stats">
+                             <span><strong>50+</strong> enfants aidés</span>
+                        </div>
+                        <a href="/projects/2" class="project-card-btn">Voir les résultats</a>
+                    </div>
+                </div>
+
+                </div>
+        </div>
+    </main>
+
+    <%- include('partials/_footer') %>
+
+</body>
+</html>
