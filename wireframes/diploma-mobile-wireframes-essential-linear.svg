@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700" role="img" aria-labelledby="title desc">
+  <title id="title">Wireframes mobiles essentiels pour dossier de diplome</title>
+  <desc id="desc">Planche de wireframes mobiles lofi des pages principales du site Les Eclaireurs Solidaires.</desc>
+  <defs>
+    <style>
+      .bg { fill: #fff; }
+      .paper { fill: #f7f7f7; stroke: #222; stroke-width: 1.4; }
+      .outline { fill: none; stroke: #222; stroke-width: 1.2; }
+      .soft { fill: #d8d8d8; }
+      .mid { fill: #8f8f8f; }
+      .ink { fill: #222; font-family: Arial, Helvetica, sans-serif; font-weight: 700; }
+      .italic { fill: #222; font-family: Arial, Helvetica, sans-serif; font-style: italic; font-weight: 700; }
+      .small { fill: #222; font-family: Arial, Helvetica, sans-serif; font-size: 9px; }
+      .tiny { fill: #222; font-family: Arial, Helvetica, sans-serif; font-size: 7px; }
+      .whiteText { fill: #fff; font-family: Arial, Helvetica, sans-serif; font-style: italic; font-weight: 700; font-size: 9px; }
+      .title { fill: #222; font-family: Arial, Helvetica, sans-serif; font-style: italic; font-weight: 700; font-size: 17px; }
+    </style>
+    <symbol id="phoneNav" viewBox="0 0 210 32">
+      <rect class="soft" x="0" y="0" width="210" height="32"/>
+      <rect class="outline" x="12" y="8" width="34" height="16"/>
+      <line class="outline" x1="12" y1="8" x2="46" y2="24"/>
+      <line class="outline" x1="46" y1="8" x2="12" y2="24"/>
+      <line class="outline" x1="164" y1="9" x2="190" y2="9"/>
+      <line class="outline" x1="164" y1="16" x2="190" y2="16"/>
+      <line class="outline" x1="164" y1="23" x2="190" y2="23"/>
+    </symbol>
+    <symbol id="img" viewBox="0 0 160 82">
+      <rect class="outline" x="0" y="0" width="160" height="82"/>
+      <line class="outline" x1="0" y1="0" x2="160" y2="82"/>
+      <line class="outline" x1="160" y1="0" x2="0" y2="82"/>
+    </symbol>
+    <symbol id="mobileFooter" viewBox="0 0 210 118">
+      <rect class="soft" x="0" y="0" width="210" height="118"/>
+      <text class="italic" x="105" y="23" text-anchor="middle" font-size="12">Question ?</text>
+      <rect fill="#ededed" x="14" y="38" width="182" height="34"/>
+      <rect fill="#ededed" x="14" y="80" width="182" height="24"/>
+      <rect fill="#ededed" x="14" y="110" width="182" height="24"/>
+    </symbol>
+  </defs>
+
+  <rect class="bg" width="1200" height="1700"/>
+  <text class="ink" x="52" y="46" font-size="24">Wireframes mobiles essentiels a integrer au dossier de diplome</text>
+  <text class="small" x="52" y="68">Projet : Les Eclaireurs Solidaires - vues mobiles principales</text>
+  <line class="outline" x1="52" y1="88" x2="1148" y2="88"/>
+
+  <!-- 1 Accueil mobile -->
+  <g transform="translate(52 125)">
+    <text class="title" x="105" y="-18" text-anchor="middle">Accueil mobile</text>
+    <rect class="paper" x="0" y="0" width="210" height="430"/>
+    <use href="#phoneNav" x="0" y="0" width="210" height="32"/>
+    <g transform="translate(0 32)">
+      <rect class="outline" x="0" y="0" width="210" height="132"/>
+      <line class="outline" x1="0" y1="0" x2="210" y2="132"/>
+      <line class="outline" x1="210" y1="0" x2="0" y2="132"/>
+      <rect class="soft" x="30" y="44" width="150" height="34"/>
+      <rect class="outline" x="54" y="94" width="102" height="22" rx="11"/>
+    </g>
+    <rect class="soft" x="70" y="132" width="70" height="88" rx="24"/>
+    <g transform="translate(18 250)">
+      <rect class="soft" x="0" y="0" width="174" height="76"/>
+      <use href="#img" x="0" y="0" width="174" height="44"/>
+      <rect class="soft" x="0" y="96" width="174" height="76"/>
+      <use href="#img" x="0" y="96" width="174" height="44"/>
+    </g>
+  </g>
+
+  <!-- 2 A propos mobile -->
+  <g transform="translate(345 125)">
+    <text class="title" x="105" y="-18" text-anchor="middle">A propos mobile</text>
+    <rect class="paper" x="0" y="0" width="210" height="430"/>
+    <use href="#phoneNav" x="0" y="0" width="210" height="32"/>
+    <use href="#img" x="18" y="92" width="174" height="90"/>
+    <text class="title" x="105" y="220" text-anchor="middle">A propos</text>
+    <rect class="soft" x="36" y="248" width="138" height="8"/>
+    <rect class="soft" x="36" y="266" width="138" height="8"/>
+    <rect class="soft" x="48" y="284" width="114" height="8"/>
+    <line class="outline" x1="28" y1="330" x2="182" y2="330"/>
+    <rect class="soft" x="30" y="350" width="66" height="36"/>
+    <rect class="soft" x="114" y="350" width="66" height="36"/>
+  </g>
+
+  <!-- 3 Missions mobile -->
+  <g transform="translate(638 125)">
+    <text class="title" x="105" y="-18" text-anchor="middle">Missions mobile</text>
+    <rect class="paper" x="0" y="0" width="210" height="430"/>
+    <use href="#phoneNav" x="0" y="0" width="210" height="32"/>
+    <text class="ink" x="105" y="74" text-anchor="middle" font-size="16">Toutes nos missions</text>
+    <rect class="soft" x="58" y="104" width="94" height="20"/>
+    <rect class="soft" x="58" y="146" width="94" height="20"/>
+    <rect class="soft" x="58" y="188" width="94" height="20"/>
+    <rect class="mid" x="76" y="224" width="58" height="18"/>
+    <g transform="translate(18 270)">
+      <rect class="soft" x="0" y="0" width="174" height="86"/>
+      <use href="#img" x="0" y="0" width="174" height="48"/>
+      <rect class="soft" x="0" y="106" width="174" height="86"/>
+      <use href="#img" x="0" y="106" width="174" height="48"/>
+    </g>
+  </g>
+
+  <!-- 4 Projets mobile -->
+  <g transform="translate(931 125)">
+    <text class="title" x="105" y="-18" text-anchor="middle">Projets mobile</text>
+    <rect class="paper" x="0" y="0" width="210" height="430"/>
+    <use href="#phoneNav" x="0" y="0" width="210" height="32"/>
+    <text class="ink" x="105" y="74" text-anchor="middle" font-size="18">Nos Projets</text>
+    <text class="title" x="105" y="124" text-anchor="middle">En cours</text>
+    <g transform="translate(18 148)">
+      <use href="#img" x="0" y="0" width="174" height="70"/>
+      <rect class="soft" x="0" y="70" width="174" height="80"/>
+      <rect class="mid" x="18" y="128" width="138" height="18"/>
+    </g>
+    <text class="title" x="105" y="344" text-anchor="middle">Termines</text>
+  </g>
+
+  <!-- 5 Contact mobile -->
+  <g transform="translate(52 645)">
+    <text class="title" x="105" y="-18" text-anchor="middle">Contact mobile</text>
+    <rect class="paper" x="0" y="0" width="210" height="430"/>
+    <use href="#phoneNav" x="0" y="0" width="210" height="32"/>
+    <text class="ink" x="105" y="68" text-anchor="middle" font-size="18">Contactez-nous</text>
+    <rect class="soft" x="18" y="98" width="174" height="116"/>
+    <text class="ink" x="36" y="126" font-size="13">Coordonnees</text>
+    <rect class="soft" x="18" y="238" width="174" height="160"/>
+    <text class="ink" x="36" y="266" font-size="13">Message</text>
+    <rect class="outline" x="36" y="292" width="138" height="18"/>
+    <rect class="outline" x="36" y="326" width="138" height="18"/>
+    <rect class="outline" x="36" y="360" width="138" height="32"/>
+  </g>
+
+  <!-- 6 Connexion mobile -->
+  <g transform="translate(345 645)">
+    <text class="title" x="105" y="-18" text-anchor="middle">Connexion mobile</text>
+    <rect class="paper" x="0" y="0" width="210" height="430"/>
+    <use href="#phoneNav" x="0" y="0" width="210" height="32"/>
+    <rect class="mid" x="24" y="92" width="162" height="216" rx="16"/>
+    <text class="italic" x="105" y="126" text-anchor="middle" font-size="18" fill="#fff">Se connecter</text>
+    <rect class="bg" x="48" y="158" width="114" height="24"/>
+    <rect class="bg" x="48" y="214" width="114" height="24"/>
+    <rect class="bg" x="48" y="270" width="114" height="24"/>
+    <line class="outline" x1="48" y1="250" x2="162" y2="250"/>
+  </g>
+
+  <!-- 7 Inscription mobile -->
+  <g transform="translate(638 645)">
+    <text class="title" x="105" y="-18" text-anchor="middle">Inscription mobile</text>
+    <rect class="paper" x="0" y="0" width="210" height="430"/>
+    <use href="#phoneNav" x="0" y="0" width="210" height="32"/>
+    <rect class="mid" x="24" y="60" width="162" height="330" rx="16"/>
+    <text class="italic" x="105" y="92" text-anchor="middle" font-size="18" fill="#fff">Inscription</text>
+    <rect class="bg" x="48" y="122" width="114" height="20"/>
+    <rect class="bg" x="48" y="172" width="114" height="20"/>
+    <rect class="bg" x="48" y="222" width="114" height="20"/>
+    <rect class="bg" x="48" y="272" width="114" height="20"/>
+    <rect class="bg" x="48" y="334" width="114" height="20"/>
+  </g>
+
+  <!-- 8 Profil mobile -->
+  <g transform="translate(931 645)">
+    <text class="title" x="105" y="-18" text-anchor="middle">Profil mobile</text>
+    <rect class="paper" x="0" y="0" width="210" height="430"/>
+    <use href="#phoneNav" x="0" y="0" width="210" height="32"/>
+    <rect class="soft" x="20" y="78" width="170" height="150"/>
+    <circle class="mid" cx="105" cy="130" r="32"/>
+    <rect class="line" x="70" y="180" width="70" height="10"/>
+    <text class="ink" x="40" y="276" font-size="16">Mes candidatures</text>
+    <rect class="soft" x="18" y="304" width="174" height="42"/>
+    <rect class="soft" x="18" y="362" width="174" height="42"/>
+  </g>
+
+  <!-- 9 Admin mobile -->
+  <g transform="translate(198 1165)">
+    <text class="title" x="105" y="-18" text-anchor="middle">Admin mobile</text>
+    <rect class="paper" x="0" y="0" width="210" height="430"/>
+    <use href="#phoneNav" x="0" y="0" width="210" height="32"/>
+    <rect class="soft" x="20" y="78" width="170" height="150"/>
+    <circle class="mid" cx="105" cy="130" r="32"/>
+    <rect class="line" x="70" y="180" width="70" height="10"/>
+    <text class="ink" x="38" y="274" font-size="16">Messages recus</text>
+    <rect class="soft" x="18" y="304" width="174" height="48"/>
+    <rect class="soft" x="18" y="372" width="174" height="48"/>
+  </g>
+
+  <!-- 10 Mentions mobile -->
+  <g transform="translate(492 1165)">
+    <text class="title" x="105" y="-18" text-anchor="middle">Mentions mobile</text>
+    <rect class="paper" x="0" y="0" width="210" height="430"/>
+    <use href="#phoneNav" x="0" y="0" width="210" height="32"/>
+    <text class="ink" x="105" y="74" text-anchor="middle" font-size="17">Mentions Legales</text>
+    <rect class="soft" x="24" y="104" width="162" height="280"/>
+    <text class="ink" x="42" y="132" font-size="12">1. Editeur</text>
+    <rect class="line" x="42" y="154" width="120" height="8"/>
+    <rect class="line" x="42" y="168" width="100" height="8"/>
+    <line class="outline" x1="42" y1="198" x2="168" y2="198"/>
+    <text class="ink" x="42" y="226" font-size="12">2. Hebergement</text>
+    <rect class="line" x="42" y="248" width="110" height="8"/>
+    <line class="outline" x1="42" y1="278" x2="168" y2="278"/>
+    <text class="ink" x="42" y="306" font-size="12">3. RGPD</text>
+  </g>
+
+  <!-- 11 Nouvelle mission mobile -->
+  <g transform="translate(785 1165)">
+    <text class="title" x="105" y="-18" text-anchor="middle">Nouvelle mission</text>
+    <rect class="paper" x="0" y="0" width="210" height="430"/>
+    <use href="#phoneNav" x="0" y="0" width="210" height="32"/>
+    <rect class="mid" x="24" y="58" width="162" height="340" rx="16"/>
+    <text class="italic" x="105" y="88" text-anchor="middle" font-size="16" fill="#fff">Nouvelle mission</text>
+    <rect class="bg" x="48" y="120" width="114" height="20"/>
+    <rect class="bg" x="48" y="166" width="114" height="42"/>
+    <rect class="bg" x="48" y="234" width="114" height="20"/>
+    <rect class="bg" x="48" y="280" width="114" height="20"/>
+    <rect class="bg" x="48" y="338" width="114" height="20"/>
+  </g>
+</svg>

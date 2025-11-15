@@ -1,6 +1,5 @@
 const express = require("express");
 const router = express.Router();
-// ВАЖНО: Мы указываем путь именно к database.js
 const db = require("../config/database"); 
 
 const isAdmin = (req, res, next) => {
@@ -11,8 +10,6 @@ const isAdmin = (req, res, next) => {
     next();
 };
 
-
-
 router.post("/messages/delete/:id", isAdmin, async (req, res) => {
     const messageId = req.params.id;
 
@@ -21,7 +18,7 @@ router.post("/messages/delete/:id", isAdmin, async (req, res) => {
     }
 
     try {
-        // Удаление из таблицы contact_message
+        
         const [result] = await db.query("DELETE FROM contact_message WHERE id_message = ?", [messageId]);
 
         console.log(`✅ Message ID ${messageId} supprimé.`);

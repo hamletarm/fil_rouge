@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="2260" viewBox="0 0 390 2260" role="img" aria-labelledby="title desc">
+  <title id="title">Mobile accueil wireframe</title>
+  <desc id="desc">Low fidelity mobile wireframe for Les Eclaireurs Solidaires home page.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f3f5f8; }
+      .paper { fill: #ffffff; stroke: #d3dae5; stroke-width: 2; }
+      .nav { fill: #d9dde6; }
+      .hero { fill: #c9ced8; }
+      .dark { fill: #8f98a8; }
+      .line { fill: #c7ceda; }
+      .line2 { fill: #aeb8c8; }
+      .accent { fill: #9199a8; }
+      .white { fill: #ffffff; }
+      .soft { fill: #eef1f5; }
+      .label { fill: #3f4754; font: 700 14px Arial, sans-serif; }
+      .num { fill: #737b8a; font: 800 28px Arial, sans-serif; }
+    </style>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#1f2937" flood-opacity="0.16"/>
+    </filter>
+    <pattern id="imagePattern" width="32" height="32" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <rect width="32" height="32" fill="#c8ced8"/>
+      <rect width="16" height="32" fill="#d9dde5"/>
+    </pattern>
+  </defs>
+
+  <rect class="bg" width="390" height="2260"/>
+  <rect class="paper" x="16" y="16" width="358" height="2228" rx="26"/>
+  <text class="label" x="34" y="50">Mobile wireframe - Accueil</text>
+
+  <g transform="translate(32 72)">
+    <rect class="nav" x="0" y="0" width="326" height="52"/>
+    <rect class="white" x="16" y="14" width="34" height="24" rx="5"/>
+    <rect class="white" x="262" y="14" width="36" height="5" rx="3"/>
+    <rect class="white" x="262" y="24" width="36" height="5" rx="3"/>
+    <rect class="white" x="262" y="34" width="36" height="5" rx="3"/>
+
+    <rect class="hero" x="0" y="52" width="326" height="322"/>
+    <rect x="0" y="52" width="326" height="322" fill="url(#imagePattern)" opacity="0.78"/>
+    <rect x="0" y="52" width="326" height="322" fill="#111827" opacity="0.38"/>
+    <rect class="white" x="36" y="158" width="254" height="13" rx="7"/>
+    <rect class="white" x="54" y="178" width="218" height="13" rx="7"/>
+    <rect x="96" y="238" width="134" height="38" rx="19" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.76"/>
+
+    <g filter="url(#shadow)">
+      <rect class="white" x="111" y="318" width="104" height="164" rx="22"/>
+      <text class="num" x="136" y="392">85</text>
+      <rect class="accent" x="126" y="406" width="74" height="12" rx="6"/>
+      <rect class="line" x="121" y="426" width="84" height="9" rx="5"/>
+    </g>
+
+    <g transform="translate(0 550)">
+      <g filter="url(#shadow)">
+        <rect class="white" x="0" y="0" width="326" height="300" rx="18"/>
+        <rect x="0" y="0" width="326" height="152" rx="18" fill="url(#imagePattern)"/>
+        <rect class="white" x="246" y="16" width="58" height="18" rx="9"/>
+        <rect class="line2" x="28" y="184" width="132" height="12" rx="6"/>
+        <rect class="accent" x="28" y="218" width="176" height="18" rx="9"/>
+        <rect class="dark" x="28" y="270" width="112" height="12" rx="6"/>
+      </g>
+      <g transform="translate(0 340)" filter="url(#shadow)">
+        <rect class="white" x="0" y="0" width="326" height="300" rx="18"/>
+        <rect x="0" y="0" width="326" height="152" rx="18" fill="url(#imagePattern)"/>
+        <rect class="white" x="246" y="16" width="58" height="18" rx="9"/>
+        <rect class="line2" x="28" y="184" width="132" height="12" rx="6"/>
+        <rect class="accent" x="28" y="218" width="176" height="18" rx="9"/>
+        <rect class="dark" x="28" y="270" width="112" height="12" rx="6"/>
+      </g>
+      <g transform="translate(0 680)" filter="url(#shadow)">
+        <rect class="white" x="0" y="0" width="326" height="300" rx="18"/>
+        <rect x="0" y="0" width="326" height="152" rx="18" fill="url(#imagePattern)"/>
+        <rect class="white" x="246" y="16" width="58" height="18" rx="9"/>
+        <rect class="line2" x="28" y="184" width="132" height="12" rx="6"/>
+        <rect class="accent" x="28" y="218" width="176" height="18" rx="9"/>
+        <rect class="dark" x="28" y="270" width="112" height="12" rx="6"/>
+      </g>
+    </g>
+
+    <g transform="translate(0 1648)">
+      <rect class="nav" x="0" y="0" width="326" height="180" rx="0 24 24 24"/>
+      <circle class="soft" cx="34" cy="0" r="92" opacity="0.35"/>
+      <circle class="soft" cx="250" cy="169" r="94" opacity="0.35"/>
+      <rect class="white" x="72" y="49" width="182" height="26" rx="13"/>
+      <rect class="white" x="48" y="97" width="230" height="12" rx="6"/>
+      <rect class="white" x="95" y="139" width="136" height="30" rx="15"/>
+    </g>
+
+    <g transform="translate(0 1870)">
+      <rect class="nav" x="0" y="0" width="326" height="288"/>
+      <rect class="white" x="28" y="32" width="270" height="28" rx="14"/>
+      <rect class="soft" x="18" y="92" width="290" height="126" rx="16" opacity="0.55"/>
+      <rect class="white" x="44" y="116" width="238" height="2" opacity="0.7"/>
+      <rect class="white" x="44" y="142" width="86" height="11" rx="6"/>
+      <rect class="white" x="44" y="172" width="104" height="11" rx="6"/>
+      <rect class="white" x="185" y="142" width="72" height="11" rx="6"/>
+      <rect class="white" x="185" y="172" width="92" height="11" rx="6"/>
+      <rect class="soft" x="18" y="240" width="290" height="54" rx="16" opacity="0.55"/>
+      <rect class="soft" x="18" y="314" width="290" height="54" rx="16" opacity="0.55"/>
+      <rect class="soft" x="18" y="388" width="290" height="54" rx="16" opacity="0.55"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1900" viewBox="0 0 720 1900" role="img" aria-labelledby="title desc">
+  <title id="title">Wireframe Accueil - Style lineaire</title>
+  <desc id="desc">Wireframe vertical de la page Accueil Les Eclaireurs Solidaires dans un style noir, blanc et gris.</desc>
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .outline { fill: none; stroke: #222; stroke-width: 1.4; }
+      .soft { fill: #d8d8d8; }
+      .mid { fill: #8f8f8f; }
+      .text { fill: #222; font-family: Arial, Helvetica, sans-serif; font-style: italic; font-weight: 700; }
+      .body { fill: #222; font-family: Arial, Helvetica, sans-serif; font-weight: 700; }
+      .small { fill: #222; font-family: Arial, Helvetica, sans-serif; font-size: 10px; }
+      .tiny { fill: #222; font-family: Arial, Helvetica, sans-serif; font-size: 8px; }
+      .buttonText { fill: #ffffff; font-family: Arial, Helvetica, sans-serif; font-style: italic; font-weight: 700; font-size: 11px; }
+      .nav { fill: #222; font-family: Arial, Helvetica, sans-serif; font-style: italic; font-weight: 700; font-size: 10px; }
+      .h2 { fill: #222; font-family: Arial, Helvetica, sans-serif; font-style: italic; font-weight: 700; font-size: 18px; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="720" height="1900"/>
+
+  <!-- Header -->
+  <g transform="translate(50 18)">
+    <rect class="outline" x="0" y="0" width="124" height="40"/>
+    <line class="outline" x1="0" y1="0" x2="124" y2="40"/>
+    <line class="outline" x1="124" y1="0" x2="0" y2="40"/>
+
+    <text class="nav" x="292" y="25">A propos</text>
+    <text class="nav" x="374" y="25">Missions</text>
+    <text class="nav" x="454" y="25">Projets</text>
+    <text class="nav" x="522" y="25">Connexion</text>
+    <rect class="soft" x="596" y="7" width="76" height="28"/>
+    <text class="nav" x="613" y="25">Inscription</text>
+  </g>
+
+  <!-- Hero -->
+  <g transform="translate(0 90)">
+    <rect class="outline" x="0" y="0" width="720" height="204"/>
+    <line class="outline" x1="0" y1="0" x2="160" y2="36"/>
+    <line class="outline" x1="720" y1="0" x2="560" y2="36"/>
+    <line class="outline" x1="0" y1="204" x2="160" y2="166"/>
+    <line class="outline" x1="720" y1="204" x2="560" y2="166"/>
+    <rect class="soft" x="126" y="36" width="468" height="130"/>
+    <text class="text" x="360" y="82" text-anchor="middle" font-size="18">Qui sommes-nous ?</text>
+    <text class="text" x="360" y="104" text-anchor="middle" font-size="13">Association de jeunes engages autour de projets</text>
+    <text class="text" x="360" y="120" text-anchor="middle" font-size="13">humains, educatifs et culturels</text>
+    <rect class="outline" x="250" y="138" width="220" height="28" rx="14"/>
+    <rect class="mid" x="410" y="139" width="76" height="26"/>
+    <text class="buttonText" x="448" y="156" text-anchor="middle">Trouver</text>
+  </g>
+
+  <!-- Stats -->
+  <g transform="translate(160 262)">
+    <rect class="soft" x="0" y="0" width="400" height="78"/>
+    <line class="outline" x1="133" y1="14" x2="133" y2="64"/>
+    <line class="outline" x1="266" y1="14" x2="266" y2="64"/>
+    <rect class="mid" x="38" y="18" width="56" height="14"/>
+    <rect class="mid" x="24" y="42" width="84" height="9"/>
+    <rect class="mid" x="34" y="58" width="64" height="7"/>
+    <rect class="mid" x="172" y="18" width="56" height="14"/>
+    <rect class="mid" x="158" y="42" width="84" height="9"/>
+    <rect class="mid" x="168" y="58" width="64" height="7"/>
+    <rect class="mid" x="305" y="18" width="56" height="14"/>
+    <rect class="mid" x="291" y="42" width="84" height="9"/>
+    <rect class="mid" x="301" y="58" width="64" height="7"/>
+  </g>
+
+  <!-- Missions recentes -->
+  <text class="h2" x="360" y="408" text-anchor="middle">Missions recentes</text>
+  <rect class="mid" x="326" y="425" width="68" height="4"/>
+
+  <g transform="translate(52 472)">
+    <g>
+      <rect class="soft" x="0" y="0" width="188" height="206"/>
+      <rect class="outline" x="0" y="0" width="188" height="72"/>
+      <line class="outline" x1="0" y1="0" x2="188" y2="72"/>
+      <line class="outline" x1="188" y1="0" x2="0" y2="72"/>
+      <text class="tiny" x="16" y="98">ECOLE PRIMAIRE, LYON</text>
+      <text class="body" x="16" y="122" font-size="13">Collecte alimentaire</text>
+      <text class="tiny" x="16" y="155">En savoir plus</text>
+    </g>
+    <g transform="translate(214 0)">
+      <rect class="soft" x="0" y="0" width="188" height="206"/>
+      <rect class="outline" x="0" y="0" width="188" height="72"/>
+      <line class="outline" x1="0" y1="0" x2="188" y2="72"/>
+      <line class="outline" x1="188" y1="0" x2="0" y2="72"/>
+      <text class="tiny" x="16" y="98">12 RUE, LYON</text>
+      <text class="body" x="16" y="122" font-size="13">Collecte alimentaire</text>
+      <text class="tiny" x="16" y="155">En savoir plus</text>
+    </g>
+    <g transform="translate(428 0)">
+      <rect class="soft" x="0" y="0" width="188" height="206"/>
+      <rect class="outline" x="0" y="0" width="188" height="72"/>
+      <line class="outline" x1="0" y1="0" x2="188" y2="72"/>
+      <line class="outline" x1="188" y1="0" x2="0" y2="72"/>
+      <text class="tiny" x="16" y="98">PARC CENTRAL, PARIS</text>
+      <text class="body" x="16" y="122" font-size="13">Nettoyage de parc</text>
+      <text class="tiny" x="16" y="155">En savoir plus</text>
+    </g>
+  </g>
+
+  <!-- CTA -->
+  <g transform="translate(130 770)">
+    <rect class="soft" x="0" y="0" width="460" height="120"/>
+    <text class="text" x="230" y="42" text-anchor="middle" font-size="22">Envie de nous rejoindre ?</text>
+    <text class="small" x="230" y="66" text-anchor="middle">Notre equipe est a votre disposition pour repondre a vos questions.</text>
+    <rect class="mid" x="178" y="82" width="104" height="28"/>
+    <text class="buttonText" x="230" y="100" text-anchor="middle">Nous contacter</text>
+  </g>
+
+  <!-- Question / footer content -->
+  <g transform="translate(0 1015)">
+    <rect class="soft" x="0" y="0" width="720" height="450"/>
+    <text class="text" x="360" y="54" text-anchor="middle" font-size="22">Vous avez une question ?</text>
+
+    <g transform="translate(84 104)">
+      <rect fill="#ededed" x="0" y="0" width="220" height="150"/>
+      <text class="body" x="26" y="32" font-size="14">Plan du site</text>
+      <line class="outline" x1="26" y1="48" x2="194" y2="48"/>
+      <text class="small" x="26" y="82">Accueil</text>
+      <text class="small" x="26" y="110">Toutes les Missions</text>
+      <text class="small" x="26" y="138">Contact</text>
+      <text class="small" x="134" y="82">A propos</text>
+      <text class="small" x="134" y="110">Connexion</text>
+      <text class="small" x="134" y="138">Mentions legales</text>
+    </g>
+
+    <g transform="translate(356 104)">
+      <rect fill="#ededed" x="0" y="0" width="280" height="58"/>
+      <circle class="mid" cx="30" cy="29" r="18"/>
+      <text class="body" x="64" y="24" font-size="12">Adresse :</text>
+      <text class="small" x="64" y="40">Association Eclaireurs Solidaires</text>
+
+      <rect fill="#ededed" x="0" y="86" width="280" height="58"/>
+      <circle class="mid" cx="30" cy="115" r="18"/>
+      <text class="body" x="64" y="110" font-size="12">Email :</text>
+      <text class="small" x="64" y="126">contact@eclaireurs-solidaires.fr</text>
+
+      <rect fill="#ededed" x="0" y="172" width="280" height="58"/>
+      <circle class="mid" cx="30" cy="201" r="18"/>
+      <text class="body" x="64" y="196" font-size="12">Telephone :</text>
+      <text class="small" x="64" y="212">+33 6 12 34 56 78</text>
+    </g>
+
+    <line class="outline" x1="154" y1="354" x2="566" y2="354"/>
+    <text class="tiny" x="360" y="385" text-anchor="middle">Tous les contenus presents sur ce site sont la propriete exclusive des Eclaireurs Solidaires.</text>
+    <text class="tiny" x="360" y="401" text-anchor="middle">2026 Les Eclaireurs Solidaires. Tous droits reserves.</text>
+  </g>
+</svg>

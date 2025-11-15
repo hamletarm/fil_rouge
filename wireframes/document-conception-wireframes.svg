@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Document de Conception : Wireframes</title>
+  <desc id="desc">Document de conception lofi avec wireframes desktop et mobile pour Les Eclaireurs Solidaires.</desc>
+  <defs>
+    <style>
+      .page { fill: #f1f3f6; }
+      .ink { fill: #202a38; font-family: Arial, Helvetica, sans-serif; }
+      .muted { fill: #667085; font-family: Arial, Helvetica, sans-serif; }
+      .frame { fill: #ffffff; stroke: #344054; stroke-width: 2; }
+      .chrome { fill: #ffffff; stroke: #c9d1dc; stroke-width: 1; }
+      .soft { fill: #e3e7ed; stroke: #aeb8c6; stroke-width: 1; }
+      .line { fill: #c8ced6; }
+      .line-dark { fill: #4b5563; }
+      .button { fill: #d9dee6; stroke: #4b5563; stroke-width: 1; }
+      .card { fill: #ffffff; stroke: #c9d1dc; stroke-width: 1; }
+      .caption { fill: #424b59; font: 700 14px Arial, Helvetica, sans-serif; }
+      .navtext { fill: #667085; font: 700 12px Arial, Helvetica, sans-serif; letter-spacing: 0.02em; }
+      .label { fill: #344054; font: 700 13px Arial, Helvetica, sans-serif; }
+      .small { fill: #475467; font: 700 12px Arial, Helvetica, sans-serif; }
+    </style>
+    <pattern id="cross" width="1" height="1" patternContentUnits="objectBoundingBox">
+      <path d="M0 0 L1 1 M1 0 L0 1" stroke="#c5ccd6" stroke-width="0.003"/>
+    </pattern>
+  </defs>
+
+  <rect class="page" width="1200" height="800"/>
+
+  <text class="ink" x="40" y="49" font-size="22" font-weight="800" letter-spacing="0.02em">Document de Conception : Wireframes (Lofi-Prototypes)</text>
+  <text class="muted" x="40" y="69" font-size="11">Projet : Les Eclaireurs Solidaires - Maquettes fil-de-fer (Desktop &amp; Mobile)</text>
+  <line x1="40" y1="86" x2="1160" y2="86" stroke="#c7ced8" stroke-width="1"/>
+
+  <!-- Desktop mockup -->
+  <g transform="translate(40 120)">
+    <rect class="frame" x="0" y="0" width="640" height="630" rx="8"/>
+    <rect class="chrome" x="0" y="0" width="640" height="50" rx="0"/>
+
+    <rect class="soft" x="20" y="13" width="100" height="26"/>
+    <text class="small" x="51" y="30" text-anchor="middle">LOGO ES</text>
+    <text class="navtext" x="180" y="30">Accueil</text>
+    <text class="navtext" x="260" y="30">Missions</text>
+    <text class="navtext" x="350" y="30">A propos</text>
+    <text class="navtext" x="440" y="30">Contact</text>
+    <rect class="button" x="530" y="13" width="90" height="26" rx="4"/>
+    <text class="small" x="575" y="30" text-anchor="middle">Connexion</text>
+
+    <g transform="translate(20 76)">
+      <text class="label" x="0" y="14" font-size="17">Trouvez une mission de benevolat pres de chez vous</text>
+      <rect class="line" x="0" y="30" width="380" height="8" rx="4"/>
+      <rect class="line" x="0" y="45" width="267" height="8" rx="4"/>
+      <rect class="button" x="0" y="66" width="140" height="30" rx="3"/>
+      <text class="small" x="70" y="86" text-anchor="middle">Decouvrir les missions</text>
+      <rect class="soft" x="400" y="0" width="200" height="116"/>
+      <rect x="400" y="0" width="200" height="116" fill="url(#cross)" opacity="0.9"/>
+    </g>
+
+    <line x1="20" y1="220" x2="620" y2="220" stroke="#c7ced8" stroke-width="1"/>
+
+    <text class="label" x="20" y="255" font-size="17">Nos Missions Recentes (Grid CSS Component - Section 3.2.1)</text>
+
+    <g transform="translate(20 275)">
+      <g>
+        <rect class="card" x="0" y="0" width="186" height="302" rx="6"/>
+        <rect class="soft" x="10" y="10" width="166" height="100"/>
+        <rect x="10" y="10" width="166" height="100" fill="url(#cross)"/>
+        <text class="small" x="12" y="136">Titre Mission 1</text>
+        <rect class="line" x="12" y="145" width="162" height="7" rx="4"/>
+        <rect class="line" x="12" y="157" width="162" height="7" rx="4"/>
+        <rect class="line" x="12" y="169" width="162" height="7" rx="4"/>
+        <rect class="line" x="12" y="181" width="114" height="7" rx="4"/>
+        <rect class="button" x="12" y="255" width="162" height="30" rx="4"/>
+        <text class="small" x="93" y="274" text-anchor="middle">En savoir plus</text>
+      </g>
+      <g transform="translate(206 0)">
+        <rect class="card" x="0" y="0" width="186" height="302" rx="6"/>
+        <rect class="soft" x="10" y="10" width="166" height="100"/>
+        <rect x="10" y="10" width="166" height="100" fill="url(#cross)"/>
+        <text class="small" x="12" y="136">Titre Mission 2</text>
+        <rect class="line" x="12" y="145" width="162" height="7" rx="4"/>
+        <rect class="line" x="12" y="157" width="162" height="7" rx="4"/>
+        <rect class="line" x="12" y="169" width="162" height="7" rx="4"/>
+        <rect class="line" x="12" y="181" width="114" height="7" rx="4"/>
+        <rect class="button" x="12" y="255" width="162" height="30" rx="4"/>
+        <text class="small" x="93" y="274" text-anchor="middle">En savoir plus</text>
+      </g>
+      <g transform="translate(412 0)">
+        <rect class="card" x="0" y="0" width="186" height="302" rx="6"/>
+        <rect class="soft" x="10" y="10" width="166" height="100"/>
+        <rect x="10" y="10" width="166" height="100" fill="url(#cross)"/>
+        <text class="small" x="12" y="136">Titre Mission 3</text>
+        <rect class="line" x="12" y="145" width="162" height="7" rx="4"/>
+        <rect class="line" x="12" y="157" width="162" height="7" rx="4"/>
+        <rect class="line" x="12" y="169" width="162" height="7" rx="4"/>
+        <rect class="line" x="12" y="181" width="114" height="7" rx="4"/>
+        <rect class="button" x="12" y="255" width="162" height="30" rx="4"/>
+        <text class="small" x="93" y="274" text-anchor="middle">En savoir plus</text>
+      </g>
+    </g>
+
+    <text class="caption" x="320" y="652" text-anchor="middle">Vue Ordinateur (Desktop)</text>
+  </g>
+
+  <!-- Mobile mockup -->
+  <g transform="translate(760 120)">
+    <path class="frame" d="M14 0 H386 Q400 0 400 14 V616 Q400 630 386 630 H14 Q0 630 0 616 V14 Q0 0 14 0 Z"/>
+    <rect class="chrome" x="0" y="30" width="400" height="50"/>
+    <rect class="line-dark" x="160" y="10" width="80" height="10" rx="5"/>
+
+    <rect class="soft" x="20" y="43" width="70" height="26"/>
+    <text class="small" x="55" y="60" text-anchor="middle">LOGO</text>
+    <rect class="line-dark" x="350" y="44" width="26" height="4"/>
+    <rect class="line-dark" x="350" y="52" width="26" height="4"/>
+    <rect class="line-dark" x="350" y="60" width="26" height="4"/>
+
+    <g transform="translate(20 102)">
+      <text class="label" x="0" y="12" font-size="17">Trouvez une mission</text>
+      <text class="label" x="0" y="32" font-size="17">de benevolat pres de chez vous</text>
+      <rect class="line" x="0" y="50" width="340" height="8" rx="4"/>
+      <rect class="line" x="0" y="64" width="340" height="8" rx="4"/>
+      <rect class="line" x="0" y="78" width="238" height="8" rx="4"/>
+      <rect class="soft" x="0" y="96" width="360" height="105"/>
+      <rect x="0" y="96" width="360" height="105" fill="url(#cross)"/>
+      <rect class="button" x="0" y="216" width="360" height="35" rx="4"/>
+      <text class="small" x="180" y="237" text-anchor="middle">Decouvrir les missions</text>
+    </g>
+
+    <g transform="translate(20 380)">
+      <rect class="card" x="0" y="0" width="360" height="210" rx="6"/>
+      <rect class="soft" x="15" y="15" width="120" height="100"/>
+      <rect x="15" y="15" width="120" height="100" fill="url(#cross)"/>
+      <text class="small" x="155" y="28">Titre Mission 1</text>
+      <rect class="line" x="155" y="36" width="180" height="7" rx="4"/>
+      <rect class="line" x="155" y="48" width="180" height="7" rx="4"/>
+      <rect class="line" x="155" y="60" width="180" height="7" rx="4"/>
+      <rect class="line" x="155" y="72" width="126" height="7" rx="4"/>
+      <rect class="button" x="155" y="155" width="190" height="40" rx="4"/>
+      <text class="small" x="250" y="179" text-anchor="middle">En savoir plus</text>
+    </g>
+
+    <text class="caption" x="200" y="652" text-anchor="middle">Vue Mobile</text>
+  </g>
+</svg>

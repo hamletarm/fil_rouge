@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700" role="img" aria-labelledby="title desc">
+  <title id="title">Wireframes essentiels pour dossier de diplome</title>
+  <desc id="desc">Planche de wireframes lofi des pages principales du site Les Eclaireurs Solidaires.</desc>
+  <defs>
+    <style>
+      .bg { fill: #fff; }
+      .paper { fill: #f7f7f7; stroke: #222; stroke-width: 1.4; }
+      .outline { fill: none; stroke: #222; stroke-width: 1.2; }
+      .soft { fill: #d8d8d8; }
+      .mid { fill: #8f8f8f; }
+      .ink { fill: #222; font-family: Arial, Helvetica, sans-serif; font-weight: 700; }
+      .italic { fill: #222; font-family: Arial, Helvetica, sans-serif; font-style: italic; font-weight: 700; }
+      .small { fill: #222; font-family: Arial, Helvetica, sans-serif; font-size: 9px; }
+      .tiny { fill: #222; font-family: Arial, Helvetica, sans-serif; font-size: 7px; }
+      .whiteText { fill: #fff; font-family: Arial, Helvetica, sans-serif; font-style: italic; font-weight: 700; font-size: 9px; }
+      .title { fill: #222; font-family: Arial, Helvetica, sans-serif; font-style: italic; font-weight: 700; font-size: 18px; }
+      .pageTitle { fill: #222; font-family: Arial, Helvetica, sans-serif; font-weight: 800; font-size: 12px; }
+    </style>
+    <symbol id="img" viewBox="0 0 120 64">
+      <rect class="outline" x="0" y="0" width="120" height="64"/>
+      <line class="outline" x1="0" y1="0" x2="120" y2="64"/>
+      <line class="outline" x1="120" y1="0" x2="0" y2="64"/>
+    </symbol>
+    <symbol id="nav" viewBox="0 0 320 34">
+      <rect class="outline" x="0" y="0" width="58" height="24"/>
+      <line class="outline" x1="0" y1="0" x2="58" y2="24"/>
+      <line class="outline" x1="58" y1="0" x2="0" y2="24"/>
+      <text class="small" x="128" y="15">Accueil</text>
+      <text class="small" x="178" y="15">A propos</text>
+      <text class="small" x="238" y="15">Missions</text>
+      <rect class="soft" x="284" y="3" width="34" height="18"/>
+    </symbol>
+    <symbol id="footer" viewBox="0 0 320 112">
+      <rect class="soft" x="0" y="0" width="320" height="112"/>
+      <text class="italic" x="160" y="24" text-anchor="middle" font-size="13">Vous avez une question ?</text>
+      <rect fill="#ededed" x="26" y="42" width="104" height="48"/>
+      <text class="small" x="42" y="59">Plan du site</text>
+      <rect fill="#ededed" x="160" y="42" width="132" height="20"/>
+      <rect fill="#ededed" x="160" y="72" width="132" height="20"/>
+      <line class="outline" x1="54" y1="100" x2="266" y2="100"/>
+    </symbol>
+  </defs>
+
+  <rect class="bg" width="1200" height="1700"/>
+  <text class="ink" x="52" y="46" font-size="24">Wireframes essentiels a integrer au dossier de diplome</text>
+  <text class="small" x="52" y="68">Projet : Les Eclaireurs Solidaires - pages principales utilisateur, authentification et administration</text>
+  <line class="outline" x1="52" y1="88" x2="1148" y2="88"/>
+
+  <!-- 1 Accueil -->
+  <g transform="translate(52 120)">
+    <text class="title" x="160" y="-18" text-anchor="middle">Accueil</text>
+    <rect class="paper" x="0" y="0" width="320" height="430"/>
+    <use href="#nav" x="20" y="16" width="280" height="30"/>
+    <g transform="translate(0 60)">
+      <rect class="outline" x="0" y="0" width="320" height="92"/>
+      <line class="outline" x1="0" y1="0" x2="320" y2="92"/>
+      <line class="outline" x1="320" y1="0" x2="0" y2="92"/>
+      <rect class="soft" x="58" y="24" width="204" height="46"/>
+      <text class="italic" x="160" y="42" text-anchor="middle" font-size="12">Qui sommes-nous ?</text>
+      <rect class="mid" x="130" y="55" width="60" height="16"/>
+    </g>
+    <rect class="soft" x="68" y="135" width="184" height="38"/>
+    <text class="title" x="160" y="215" text-anchor="middle">Missions recentes</text>
+    <g transform="translate(18 240)">
+      <use href="#img" x="0" y="0" width="84" height="45"/>
+      <rect class="soft" x="0" y="45" width="84" height="70"/>
+      <use href="#img" x="100" y="0" width="84" height="45"/>
+      <rect class="soft" x="100" y="45" width="84" height="70"/>
+      <use href="#img" x="200" y="0" width="84" height="45"/>
+      <rect class="soft" x="200" y="45" width="84" height="70"/>
+    </g>
+    <rect class="soft" x="55" y="375" width="210" height="38"/>
+  </g>
+
+  <!-- 2 A propos -->
+  <g transform="translate(440 120)">
+    <text class="title" x="160" y="-18" text-anchor="middle">A propos</text>
+    <rect class="paper" x="0" y="0" width="320" height="430"/>
+    <use href="#nav" x="20" y="16" width="280" height="30"/>
+    <use href="#img" x="28" y="92" width="116" height="72"/>
+    <text class="title" x="226" y="102" text-anchor="middle">A propos de nous</text>
+    <rect class="soft" x="166" y="126" width="116" height="8"/>
+    <rect class="soft" x="166" y="142" width="116" height="8"/>
+    <rect class="soft" x="166" y="158" width="92" height="8"/>
+    <line class="outline" x1="166" y1="205" x2="292" y2="205"/>
+    <rect class="soft" x="178" y="226" width="56" height="34"/>
+    <rect class="soft" x="250" y="226" width="56" height="34"/>
+    <use href="#footer" x="0" y="318" width="320" height="112"/>
+  </g>
+
+  <!-- 3 Missions -->
+  <g transform="translate(828 120)">
+    <text class="title" x="160" y="-18" text-anchor="middle">Missions</text>
+    <rect class="paper" x="0" y="0" width="320" height="430"/>
+    <use href="#nav" x="20" y="16" width="280" height="30"/>
+    <text class="ink" x="160" y="86" text-anchor="middle" font-size="18">Toutes nos missions</text>
+    <rect class="soft" x="42" y="126" width="62" height="22"/>
+    <rect class="soft" x="126" y="126" width="62" height="22"/>
+    <rect class="soft" x="210" y="126" width="62" height="22"/>
+    <rect class="mid" x="138" y="162" width="44" height="20"/>
+    <g transform="translate(24 210)">
+      <use href="#img" x="0" y="0" width="82" height="46"/>
+      <rect class="soft" x="0" y="46" width="82" height="72"/>
+      <use href="#img" x="102" y="0" width="82" height="46"/>
+      <rect class="soft" x="102" y="46" width="82" height="72"/>
+      <use href="#img" x="204" y="0" width="82" height="46"/>
+      <rect class="soft" x="204" y="46" width="82" height="72"/>
+    </g>
+  </g>
+
+  <!-- 4 Projets -->
+  <g transform="translate(52 650)">
+    <text class="title" x="160" y="-18" text-anchor="middle">Projets</text>
+    <rect class="paper" x="0" y="0" width="320" height="430"/>
+    <use href="#nav" x="20" y="16" width="280" height="30"/>
+    <text class="ink" x="160" y="86" text-anchor="middle" font-size="18">Nos Projets</text>
+    <text class="title" x="80" y="132">Projets en cours</text>
+    <g transform="translate(42 152)">
+      <use href="#img" x="0" y="0" width="236" height="70"/>
+      <rect class="soft" x="0" y="70" width="236" height="86"/>
+      <rect class="mid" x="18" y="130" width="200" height="20"/>
+    </g>
+    <text class="title" x="82" y="348">Projets termines</text>
+  </g>
+
+  <!-- 5 Contact -->
+  <g transform="translate(440 650)">
+    <text class="title" x="160" y="-18" text-anchor="middle">Contact</text>
+    <rect class="paper" x="0" y="0" width="320" height="430"/>
+    <use href="#nav" x="20" y="16" width="280" height="30"/>
+    <text class="ink" x="160" y="86" text-anchor="middle" font-size="20">Contactez-nous</text>
+    <rect class="soft" x="24" y="124" width="118" height="170"/>
+    <text class="ink" x="42" y="148" font-size="13">Coordonnees</text>
+    <rect class="line" x="42" y="175" width="78" height="8"/>
+    <rect class="line" x="42" y="210" width="78" height="8"/>
+    <rect class="line" x="42" y="245" width="78" height="8"/>
+    <rect class="soft" x="170" y="124" width="126" height="170"/>
+    <text class="ink" x="188" y="148" font-size="13">Message</text>
+    <rect class="outline" x="188" y="172" width="88" height="18"/>
+    <rect class="outline" x="188" y="206" width="88" height="18"/>
+    <rect class="outline" x="188" y="240" width="88" height="34"/>
+    <rect class="mid" x="188" y="282" width="88" height="18"/>
+    <use href="#footer" x="0" y="318" width="320" height="112"/>
+  </g>
+
+  <!-- 6 Connexion / Inscription -->
+  <g transform="translate(828 650)">
+    <text class="title" x="160" y="-18" text-anchor="middle">Connexion / Inscription</text>
+    <rect class="paper" x="0" y="0" width="320" height="430"/>
+    <use href="#nav" x="20" y="16" width="280" height="30"/>
+    <rect class="mid" x="84" y="92" width="152" height="190"/>
+    <text class="italic" x="160" y="126" text-anchor="middle" font-size="18" fill="#fff">Se connecter</text>
+    <rect class="bg" x="108" y="154" width="104" height="20"/>
+    <rect class="bg" x="108" y="194" width="104" height="20"/>
+    <rect class="bg" x="108" y="244" width="104" height="20"/>
+    <line class="outline" x1="108" y1="228" x2="212" y2="228"/>
+    <rect class="outline" x="54" y="320" width="96" height="70"/>
+    <text class="small" x="78" y="348">Inscription</text>
+    <rect class="outline" x="172" y="320" width="96" height="70"/>
+    <text class="small" x="194" y="348">Creer admin</text>
+  </g>
+
+  <!-- 7 Profil utilisateur -->
+  <g transform="translate(52 1180)">
+    <text class="title" x="160" y="-18" text-anchor="middle">Profil utilisateur</text>
+    <rect class="paper" x="0" y="0" width="320" height="430"/>
+    <use href="#nav" x="20" y="16" width="280" height="30"/>
+    <rect class="soft" x="28" y="88" width="110" height="150"/>
+    <circle class="mid" cx="83" cy="132" r="28"/>
+    <rect class="line" x="52" y="176" width="62" height="10"/>
+    <rect class="line" x="44" y="200" width="78" height="8"/>
+    <text class="ink" x="190" y="100" font-size="16">Mes candidatures</text>
+    <rect class="soft" x="166" y="126" width="120" height="42"/>
+    <rect class="soft" x="166" y="190" width="120" height="42"/>
+    <rect class="soft" x="166" y="254" width="120" height="42"/>
+    <use href="#footer" x="0" y="318" width="320" height="112"/>
+  </g>
+
+  <!-- 8 Admin -->
+  <g transform="translate(440 1180)">
+    <text class="title" x="160" y="-18" text-anchor="middle">Admin</text>
+    <rect class="paper" x="0" y="0" width="320" height="430"/>
+    <use href="#nav" x="20" y="16" width="280" height="30"/>
+    <rect class="soft" x="24" y="92" width="94" height="140"/>
+    <circle class="mid" cx="71" cy="132" r="26"/>
+    <rect class="line" x="46" y="174" width="50" height="10"/>
+    <text class="ink" x="168" y="106" font-size="16">Messages recus</text>
+    <rect class="soft" x="144" y="134" width="140" height="58"/>
+    <rect class="soft" x="144" y="218" width="140" height="58"/>
+    <rect class="mid" x="154" y="172" width="44" height="14"/>
+    <rect class="mid" x="208" y="172" width="44" height="14"/>
+    <use href="#footer" x="0" y="318" width="320" height="112"/>
+  </g>
+
+  <!-- 9 Mentions legales -->
+  <g transform="translate(828 1180)">
+    <text class="title" x="160" y="-18" text-anchor="middle">Mentions legales</text>
+    <rect class="paper" x="0" y="0" width="320" height="430"/>
+    <use href="#nav" x="20" y="16" width="280" height="30"/>
+    <text class="ink" x="160" y="88" text-anchor="middle" font-size="18">Mentions Legales</text>
+    <rect class="soft" x="58" y="116" width="204" height="230"/>
+    <text class="ink" x="78" y="148" font-size="13">1. Editeur du site</text>
+    <rect class="line" x="78" y="170" width="160" height="8"/>
+    <rect class="line" x="78" y="184" width="145" height="8"/>
+    <line class="outline" x1="78" y1="216" x2="238" y2="216"/>
+    <text class="ink" x="78" y="246" font-size="13">2. Hebergement</text>
+    <rect class="line" x="78" y="268" width="150" height="8"/>
+    <line class="outline" x1="78" y1="300" x2="238" y2="300"/>
+    <text class="ink" x="78" y="330" font-size="13">3. RGPD</text>
+  </g>
+</svg>

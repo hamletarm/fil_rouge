@@ -51,7 +51,6 @@ const signUp = async (req, res) => {
         const hashedPassword = await bcrypt.hash(password, 10);
         const cityId = city ? Number(city) : null;
         
-        // !!! БЕЗОПАСНОСТЬ: Жестко прописываем роль 'USER' (ID = 2)
         const roleId = 2; 
 
         const [result] = await db.query(

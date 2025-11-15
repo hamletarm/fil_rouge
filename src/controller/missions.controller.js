@@ -8,7 +8,6 @@ const getAllMissions = async (req, res) => {
     try {
         const { search, city, category } = req.query;
 
-        // 1. Jointure avec la table city
         let sql = `
             SELECT m.*, c.city_name 
             FROM mission m
@@ -17,14 +16,12 @@ const getAllMissions = async (req, res) => {
         `;
         const params = [];
 
-        // 2. RECHERCHE INTELLIGENTE
         if (search) {
             sql += " AND (m.title LIKE ? OR m.description LIKE ? OR m.location LIKE ? OR c.city_name LIKE ?)";
             const term = `%${search}%`;
             params.push(term, term, term, term);
         }
 
-        // 3. Filtres
         if (city) {
             sql += " AND m.city = ?";
             params.push(city);
@@ -39,7 +36,7 @@ const getAllMissions = async (req, res) => {
 
         const [missions] = await db.query(sql, params);
 
-        // Charger les listes pour les filtres (select)
+        
         const [cities] = await db.query("SELECT * FROM city ORDER BY city_name ASC");
         const [categories] = await db.query("SELECT * FROM category ORDER BY category_name ASC");
 
