@@ -1,3 +1,5 @@
+// Définition des routes pour la gestion et l'affichage des missions de bénévolat
+// Associe les requêtes HTTP aux contrôleurs correspondants selon le modèle MVC
 const router = require("express").Router();
 const {
     getAllMissions,
