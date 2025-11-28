@@ -1,49 +1,61 @@
-const express = require("express");
-const router = express.Router();
-
-// ИЗМЕНЕНИЕ: Импортируем новые функции, которые нам понадобятся
+const router = require("express").Router();
 const {
     getAllMissions,
     getMissionById,
-    getCreateMissionPage, // <-- ДОБАВЛЕНО: для отображения формы создания
+    getCreateMissionPage,
     createMission,
-    getEditMissionPage,   // <-- ДОБАВЛЕНО: для отображения формы редактирования
-    updateMission,        // <-- ДОБАЛЕНО: для сохранения изменений
-    deleteMission
+    getEditMissionPage,
+    updateMission,
+    deleteMission,
+    applyToMission,
+    approveApplication 
 } = require("../controller/missions.controller");
+
+// 1. ИМПОРТИРУЕМ НАШИ MIDDLEWARE
+const { requireAuth, requireAdmin } = require('../middleware/auth.middleware');
+
+
+// ============================================================
+// 🚨 ВАЖНО: Маршруты "create" должны быть ВЫШЕ, чем "/:id"
+// ============================================================
+
+// --- Маршруты для создания миссий (Create) [АДМИН] ---
+// Сначала проверяем этот маршрут. Если это не "/create", идем дальше.
+router.get("/create", requireAuth, requireAdmin, getCreateMissionPage); 
+router.post("/create", requireAuth, requireAdmin, createMission); 
 
 
 // --- Маршруты для чтения данных (Read) ---
-
-// GET /missions - Показать все миссии (с фильтрами)
 router.get("/", getAllMissions);
 
-// GET /missions/123 - Показать детальную страницу одной миссии
+
+// --- Маршруты для редактирования миссий (Update) [АДМИН] ---
+router.get("/:id/edit", requireAuth, requireAdmin, getEditMissionPage); 
+router.post("/:id/edit", requireAuth, requireAdmin, updateMission); 
+
+
+// --- Маршрут для удаления миссий (Delete) [АДМИН] ---
+router.post("/delete/:id", requireAuth, requireAdmin, deleteMission); 
+
+
+// --- Маршрут для подачи заявки [ОБЫЧНЫЙ USER] ---
+router.post("/:id/apply", requireAuth, applyToMission);
+
+
+// --- Маршрут для подтверждения заявки [АДМИН] ---
+// :id здесь - это id_partiel из таблицы participation
+router.post(
+  "/participation/:id/approve", 
+  requireAuth, 
+  requireAdmin, 
+  approveApplication
+);
+
+
+// --- Маршрут для одной миссии (Read by ID) ---
+// 🚨 ЭТОТ МАРШРУТ ДОЛЖЕН БЫТЬ ПОСЛЕДНИМ СРЕДИ GET-ЗАПРОСОВ!
+// Он ловит всё, что не подошло выше (например, id = 1, 2, 3...)
 router.get("/:id", getMissionById);
-
-
-// --- Маршруты для создания миссий (Create) ---
-
-// GET /missions/create - Показать HTML-форму для создания новой миссии
-router.get("/create", getCreateMissionPage); 
-
-// POST /missions/create - Принять данные из формы и создать миссию в БД
-router.post("/create", createMission);
-
-
-// --- Маршруты для редактирования миссий (Update) ---
-
-// GET /missions/123/edit - Показать HTML-форму для редактирования существующей миссии
-router.get("/:id/edit", getEditMissionPage);
-
-// POST /missions/123/edit - Принять данные из формы и обновить миссию в БД
-router.post("/:id/edit", updateMission);
-
-
-// --- Маршрут для удаления миссий (Delete) ---
-
-// POST /missions/delete/123 - Удалить миссию из БД
-router.post("/delete/:id", deleteMission);
 
 
 module.exports = router;

@@ -13,31 +13,41 @@
             
             <div class="missions-header">
                 <h1 class="missions-page-title">Découvrez toutes nos missions</h1>
+                
+                <% if (user && user.role && user.role.trim().toLowerCase() === 'admin') { %>
+                    <div style="margin: 20px 0; text-align: center;">
+                        <a href="/missions/create" style="background-color:#4f46e5; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold; font-size: 16px;">
+                            + Ajouter une nouvelle mission
+                        </a>
+                    </div>
+                <% } %>
+
                 <p class="missions-page-subtitle">Trouvez une mission qui vous correspond et rejoignez notre cause !</p>
                 
                 <form class="mission-filters" action="/missions" method="GET">
                     <div class="filter-group search-group">
                         <label>Rechercher</label> 
-                        <input type="text" name="search" placeholder="Rechercher par mot-clé...">
+                        <input type="text" name="search" placeholder="Rechercher par mot-clé..." value="<%= filters.search || '' %>">
                     </div>
+
                     <div class="filter-group">
                         <label for="city-filter">Ville</label>
                         <select id="city-filter" name="city">
                             <option value="">Toutes les villes</option>
-                            <option value="lyon">Lyon</option>
-                            <option value="grenoble">Grenoble</option>
-                            <option value="valence">Valence</option>
-                            <option value="paris">Paris</option>
+                            <option value="1" <%= filters.city == '1' ? 'selected' : '' %>>Paris</option>
+                            <option value="2" <%= filters.city == '2' ? 'selected' : '' %>>Lyon</option>
+                            <option value="3" <%= filters.city == '3' ? 'selected' : '' %>>Marseille</option>
                         </select>
                     </div>
+
                     <div class="filter-group">
                         <label for="category-filter">Catégorie</label>
                         <select id="category-filter" name="category">
                             <option value="">Toutes les catégories</option>
-                            <option value="humanitaire">Humanitaire</option>
-                            <option value="educatif">Éducatif</option>
-                            <option value="culturel">Culturel</option>
-                            <option value="environnement">Environnement</option>
+                            <option value="1" <%= filters.category == '1' ? 'selected' : '' %>>Éducatif</option>
+                            <option value="3" <%= filters.category == '3' ? 'selected' : '' %>>Humanitaire</option>
+                            <option value="4" <%= filters.category == '4' ? 'selected' : '' %>>Environnement</option>
+                            <option value="2" <%= filters.category == '2' ? 'selected' : '' %>>Collecte</option> 
                         </select>
                     </div>
                     <button type="submit" class="filter-btn">Filtrer</button>
@@ -45,30 +55,33 @@
             </div>
 
             <div class="missions-grid">
-                <%# Пример цикла. В реальности данные будут приходить из базы данных %>
-                <% const missions = [
-                    { id: 1, title: 'Distribution de repas chauds', location: 'Lyon', date: '10 mai 2025', imageUrl: '/image/67EEE206-F002-4D95-8516-6B0A5447DFBA.png' },
-                    { id: 2, title: 'Soutien scolaire pour enfants', location: 'Grenoble', date: '20 mai 2025', imageUrl: '/image/370C43FE-2450-48B3-8377-AA439CC51744.png' },
-                    { id: 3, title: 'Nettoyage de parc local', location: 'Valence', date: '30 juin 2025', imageUrl: '/image/unnamed.png' },
-                    { id: 4, title: 'Visite aux personnes âgées', location: 'Paris', date: '15 juillet 2025', imageUrl: '/image/67EEE206-F002-4D95-8516-6B0A5447DFBA.png' },
-                    { id: 5, title: 'Atelier de lecture en bibliothèque', location: 'Lyon', date: '2 août 2025', imageUrl: '/image/370C43FE-2450-48B3-8377-AA439CC51744.png' },
-                    { id: 6, title: 'Collecte de vêtements', location: 'Grenoble', date: '10 septembre 2025', imageUrl: '/image/unnamed.png' }
-                ]; %>
-
-                <% missions.forEach(mission => { %>
-                    <div class="mission-card">
-                        <div class="mission-image">
-                            <img src="<%= mission.imageUrl %>" alt="<%= mission.title %>">
-                        </div>
-                        <div class="mission-info">
-                            <div class="mission-details">
-                                <span class="mission-location"><%= mission.location %></span>
-                                <span class="mission-date"><%= mission.date %></span>
+                <% if (missions && missions.length > 0) { %>
+                    <% missions.forEach(mission => { %>
+                        <div class="mission-card">
+                            <div class="mission-image">
+                                <% if (mission.image_url && mission.image_url.startsWith('http')) { %>
+                                    <img src="<%= mission.image_url %>" alt="<%= mission.title %>">
+                                <% } else { %>
+                                    <img src="/image/<%= mission.image_url %>" alt="<%= mission.title %>">
+                                <% } %>
                             </div>
-                            <a href="/missions/<%= mission.id %>" class="mission-btn">En savoir plus</a>
+                            <div class="mission-info">
+                                <h3><%= mission.title %></h3>
+                                <div class="mission-details">
+                                    <span class="mission-location">
+                                         <%= mission.location %>, <%= mission.city_name %>
+                                    </span>
+                                    <span class="mission-date">
+                                         <%= new Date(mission.date_mission).toLocaleDateString('fr-FR') %>
+                                    </span>
+                                </div>
+                                <a href="/missions/<%= mission.id_mission %>" class="mission-btn">En savoir plus</a>
+                            </div>
                         </div>
-                    </div>
-                <% }); %>
+                    <% }); %>
+                <% } else { %>
+                    <p>Aucune mission trouvée pour le moment.</p>
+                <% } %>
             </div>
 
         </div>
