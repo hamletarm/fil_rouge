@@ -21,7 +21,7 @@ const getSignUpPage = async (req, res) => {
 };
 
 // =========================================================
-// 1. ПУБЛИЧНАЯ РЕГИСТРАЦИЯ (СЕКЬЮРНАЯ ВЕРСИЯ)
+// 1. ПУБЛИЧНАЯ РЕГИСТРАЦИЯ (Всегда создает User)
 // =========================================================
 const signUp = async (req, res) => {
     const [cities] = await db.query("SELECT * FROM city").catch(() => [[]]);
@@ -74,20 +74,25 @@ const signUp = async (req, res) => {
 };
 
 // =========================================================
-// 2. ФУНКЦИИ ДЛЯ АДМИНИСТРАТОРА
+// 2. ФУНКЦИИ ДЛЯ АДМИНИСТРАТОРА (ИСПРАВЛЕННЫЕ)
 // =========================================================
 
-// А. ПОКАЗАТЬ ФОРМУ (GET) - ЭТО МЫ ДОБАВЛЯЕМ!
+// А. ПОКАЗАТЬ ФОРМУ (GET)
 const getCreateAdminForm = (req, res) => {
-    // Проверка безопасности: только Админ может видеть эту страницу
-    if (!req.session.user || req.session.user.role !== 'admin') {
+    // 1. Проверяем, вошел ли пользователь
+    if (!req.session.user) {
         return res.redirect('/');
     }
 
-    // Проверяем, есть ли сообщение об успехе в URL (dashboard?message=admin_created)
+    // 2. ПРЕВРАЩАЕМ РОЛЬ В МАЛЕНЬКИЕ БУКВЫ (ИСПРАВЛЕНИЕ!)
+    const userRole = req.session.user.role.toLowerCase().trim();
+
+    if (userRole !== 'admin') {
+        return res.redirect('/');
+    }
+
     const successMsg = req.query.message === 'admin_created' ? "Nouvel administrateur créé avec succès !" : null;
 
-    // Рендерим файл views/create_admin.ejs
     res.render("create_admin", {
         error: null,
         successMessage: successMsg
@@ -96,8 +101,15 @@ const getCreateAdminForm = (req, res) => {
 
 // Б. ОБРАБОТАТЬ ФОРМУ (POST)
 const createAdmin = async (req, res) => {
-    // Проверка безопасности
-    if (!req.session.user || req.session.user.role !== 'admin') {
+    // 1. Проверяем, вошел ли пользователь
+    if (!req.session.user) {
+         return res.status(403).send("Non connecté");
+    }
+
+    // 2. ПРЕВРАЩАЕМ РОЛЬ В МАЛЕНЬКИЕ БУКВЫ (ИСПРАВЛЕНИЕ!)
+    const userRole = req.session.user.role.toLowerCase().trim();
+
+    if (userRole !== 'admin') {
         return res.status(403).send("ACCÈS REFUSÉ : Seul un administrateur peut créer un compte admin.");
     }
 
@@ -105,7 +117,6 @@ const createAdmin = async (req, res) => {
         const { surname, name, email, password } = req.body;
 
         if (!surname || !name || !email || !password) {
-            // Если ошибка, возвращаем форму с ошибкой
             return res.render("create_admin", {
                 error: "Tous les champs sont obligatoires.",
                 successMessage: null
@@ -132,7 +143,6 @@ const createAdmin = async (req, res) => {
 
         console.log("Nouvel ADMINISTRATEUR créé par :", req.session.user.email);
 
-        // Перезагружаем страницу с сообщением об успехе
         res.redirect("/auth/admin/create?message=admin_created");
 
     } catch (error) {
@@ -231,7 +241,7 @@ const logout = (req, res) => {
 module.exports = {
     getSignUpPage,
     signUp,
-    getCreateAdminForm, // <-- ДОБАВИЛ ЭТУ СТРОКУ
+    getCreateAdminForm,
     createAdmin,
     signin2,
     signIn, 

@@ -4,99 +4,114 @@
     <%- include('partials/_head') %>
     <title>Les Éclaireurs Solidaires - Accueil</title>
 </head>
-
-<body class="homepage">
-
+<body>
     <%- include('partials/_header') %>
 
     <main>
-
-        <section class="hero" id="accueil">
-          <div class="hero-bg-image"></div>
-          <div class="hero-overlay"></div>
-          <div class="hero-content">
-            <div class="hero-card">
-              <h1 class="hero-title">Qui sommes-nous ?</h1>
-              <p class="hero-subtitle">
-                Éclaireurs Solidaires est une association à but non lucratif qui réunit des jeunes engagés,
-                des bénévoles et des citoyens solidaires autour de projets humains, éducatifs et culturels.
-              </p>
-              <div class="search-container">
-                <input type="text" class="search-input" placeholder="Recherche ta mission">
-                <button class="search-btn">🔍</button>
-              </div>
+        <header class="hero" id="accueil" style="position: relative; overflow: visible;">
+            <div class="hero-bg-container">
+                <img src="/image/67EEE206-F002-4D95-8516-6B0A5447DFBA.png" alt="Equipe solidaire" class="hero-bg-image" onerror="this.style.display='none'">
+                <div class="hero-overlay"></div>
             </div>
-          </div>
-        </section>
-
-        <section class="info-section" id="about">
-          <div class="info-container">
-            <div class="info-image">
-              <img src="/image/67EEE206-F002-4D95-8516-6B0A5447DFBA.png" alt="Les Éclaireurs Solidaires">
+            
+            <div class="hero-content">
+                <h1 class="hero-title">Qui sommes-nous ?</h1>
+                <p class="hero-text">Éclaireurs Solidaires réunit des jeunes engagés, des bénévoles et des citoyens autour de projets humains, éducatifs et culturels.</p>
+                
+                <div class="search-wrapper">
+                    <form action="/missions" method="GET" class="search-form">
+                        <input type="text" name="search" class="search-input" placeholder="Recherche ta mission (ex: Lyon, Aide...)">
+                        <button type="submit" class="search-btn"><i class="fas fa-search"></i> Trouver</button>
+                    </form>
+                </div>
             </div>
-            <div class="info-content">
-              <p class="info-text">
-                Les Éclaireurs Solidaires est une association loi 1901 à but non lucratif, engagée pour la
-                solidarité, l'inclusion sociale et le soutien aux personnes en situation de précarité.
-              </p>
-              <p class="info-text">
-                Nous organisons des actions éducatives, culturelles et humanitaires pour favoriser le
-                vivre-ensemble et l'entraide.
-              </p>
-            </div>
-          </div>
-        </section>
 
-        <section class="missions" id="missions">
-          <div class="missions-container">
-            <h2 class="missions-title">Missions récentes</h2>
+            <div class="stats-overlap-container" style="position: absolute; bottom: 0; left: 50%; transform: translate(-50%, 50%); width: 90%; max-width: 1100px; z-index: 999;">
+                <div class="stats-bar" style="background: white !important; display: flex !important; justify-content: space-around !important; align-items: center !important; padding: 30px !important; border-radius: 25px !important; box-shadow: 0 15px 35px rgba(0,0,0,0.15) !important; border: 1px solid #f0f0f0 !important;">
+                    
+                    <div class="stat-item" style="flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center;">
+                        <span style="font-size: 2.8rem; font-weight: 800; color: #5b42f3; line-height: 1; display: block; margin-bottom: 8px;">120</span>
+                        <span style="font-size: 1.2rem; font-weight: 700; color: #1e293b; display: block; margin-bottom: 4px;">Solidarité</span>
+                        <span style="font-size: 0.85rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px;">Soutien aux plus précaires</span>
+                    </div>
+
+                    <div style="width: 1px; height: 60px; background: #e2e8f0;"></div>
+
+                    <div class="stat-item" style="flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center;">
+                        <span style="font-size: 2.8rem; font-weight: 800; color: #5b42f3; line-height: 1; display: block; margin-bottom: 8px;">85</span>
+                        <span style="font-size: 1.2rem; font-weight: 700; color: #1e293b; display: block; margin-bottom: 4px;">Inclusion</span>
+                        <span style="font-size: 0.85rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px;">Favoriser le vivre-ensemble</span>
+                    </div>
+
+                    <div style="width: 1px; height: 60px; background: #e2e8f0;"></div>
+
+                    <div class="stat-item" style="flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center;">
+                        <span style="font-size: 2.8rem; font-weight: 800; color: #5b42f3; line-height: 1; display: block; margin-bottom: 8px;">40</span>
+                        <span style="font-size: 1.2rem; font-weight: 700; color: #1e293b; display: block; margin-bottom: 4px;">Action</span>
+                        <span style="font-size: 0.85rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px;">Projets humanitaires</span>
+                    </div>
+
+                </div>
+            </div>
+        </header>
+
+        <div style="height: 100px;"></div>
+
+        <section class="missions-section" id="missions">
+            <div class="section-header">
+                <h2 class="section-title">Missions Récentes</h2>
+                <div class="section-divider"></div>
+            </div>
+            
             <div class="missions-grid">
-        
-              <div class="mission-card">
-                <div class="mission-image">
-                  <img src="/image/67EEE206-F002-4D95-8516-6B0A5447DFBA.png" alt="Mission Lyon">
-                </div>
-                <div class="mission-info">
-                  <div class="mission-details">
-                    <span class="mission-location">Lyon</span>
-                    <span class="mission-date">10 mai 2025</span>
-                  </div>
-                  <button class="mission-btn">En savoir plus</button>
-                </div>
-              </div>
-        
-              <div class="mission-card">
-                <div class="mission-image">
-                  <img src="/image/370C43FE-2450-48B3-8377-AA439CC51744.png" alt="Mission Grenoble">
-                </div>
-                <div class="mission-info">
-                  <div class="mission-details">
-                    <span class="mission-location">Grenoble</span>
-                    <span class="mission-date">20 mai 2025</span>
-                  </div>
-                  <button class="mission-btn">En savoir plus</button>
-                </div>
-              </div>
-        
-              <div class="mission-card">
-                <div class="mission-image">
-                  <img src="/image/unnamed.png" alt="Mission Valence">
-                </div>
-                <div class="mission-info">
-                  <div class="mission-details">
-                    <span class="mission-location">Valence</span>
-                    <span class="mission-date">30 juin 2025</span>
-                  </div>
-                  <button class="mission-btn">En savoir plus</button>
-                </div>
-              </div>
-        
+                <% if (typeof recentMissions !== 'undefined' && recentMissions.length > 0) { %>
+                    <% recentMissions.forEach(mission => { %>
+                        <div class="mission-card">
+                            <div class="mission-image-wrapper">
+                                <% 
+                                    let imgSrc = '/image/default-mission.png';
+                                    if (mission.image_url) {
+                                        if (mission.image_url.startsWith('http')) { imgSrc = mission.image_url; } 
+                                        else {
+                                            let cleanPath = mission.image_url.startsWith('/') ? mission.image_url.substring(1) : mission.image_url;
+                                            imgSrc = cleanPath.startsWith('image/') ? '/' + cleanPath : '/image/' + cleanPath;
+                                        }
+                                    }
+                                %>
+                                <img src="<%= imgSrc %>" alt="<%= mission.title %>" class="mission-img" onerror="this.onerror=null; this.src='https://placehold.co/600x400?text=Image+Non+Trouvée';">
+                                <div class="mission-date-badge"><%= new Date(mission.date_mission).toLocaleDateString('fr-FR') %></div>
+                            </div>
+                            <div class="mission-content">
+                                <div>
+                                    <div class="mission-location"><i class="fas fa-map-marker-alt"></i> <%= mission.location %> <%= mission.city_name ? ', ' + mission.city_name : '' %></div>
+                                    <h3 class="mission-title"><%= mission.title %></h3>
+                                </div>
+                                <a href="/missions/<%= mission.id_mission %>" class="mission-link">En savoir plus <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    <% }); %>
+                <% } else { %>
+                    <div class="empty-state">
+                        <i class="fas fa-inbox fa-3x" style="margin-bottom:15px; display:block; color:#ccc;"></i>
+                        <p style="color:#666;">Aucune mission récente pour le moment.</p>
+                    </div>
+                <% } %>
             </div>
-          </div>
         </section>
 
+        <section class="cta-section">
+            <div class="cta-box">
+                <div class="cta-circle-1"></div>
+                <div class="cta-circle-2"></div>
+                <div class="cta-content">
+                    <h2 class="hero-title" style="font-size:2.5rem; margin-bottom:20px; -webkit-text-fill-color: white;">Envie de nous rejoindre ?</h2>
+                    <p class="hero-text" style="font-size:1.1rem; margin-bottom:40px;">Notre équipe est à votre disposition pour répondre à toutes vos questions.</p>
+                    <a href="/contact" class="cta-btn">Nous contacter</a>
+                </div>
+            </div>
+        </section>
     </main>
-    <%- include('partials/_footer') %>
 
+    <%- include('partials/_footer') %>
 </body>
 </html>

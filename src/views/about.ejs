@@ -1,21 +1,111 @@
 <%- include('partials/_head') %>
 <%- include('partials/_header') %>
 
-<section class="info-section">
-  <div class="info-container">
-    <div class="info-image">
-      <img src="/image/67EEE206-F002-4D95-8516-6B0A5447DFBA.png" alt="Les Éclaireurs Solidaires">
+<main class="about-page">
+  <section class="info-section">
+    <div class="info-container">
+      
+      <div class="info-image">
+        <img src="/image/67EEE206-F002-4D95-8516-6B0A5447DFBA.png" alt="Les Éclaireurs Solidaires">
+      </div>
+
+      <div class="info-content">
+        <h2 class="section-title">À propos de nous</h2>
+        
+        <p>
+          <strong>Les Éclaireurs Solidaires</strong> est une association reconnue, régie par la loi 1901. Notre mission principale est de lutter contre l'isolement et de soutenir les personnes en situation de grande précarité à travers des actions de terrain concrètes.
+        </p>
+        
+        <p>
+          Nous croyons fermement que l'inclusion sociale passe par l'accès à la culture, à l'éducation et à une aide humanitaire digne. C'est pourquoi nos bénévoles s'engagent au quotidien pour offrir un accompagnement personnalisé à ceux qui en ont le plus besoin.
+        </p>
+        
+        <p>
+          À travers nos projets éducatifs et nos maraudes humanitaires, nous travaillons main dans la main avec les acteurs locaux pour favoriser le vivre-ensemble et renforcer les liens de solidarité au sein de notre communauté.
+        </p>
+        
+        <div class="info-stats">
+          <div class="stat-item"><strong>100+</strong> Bénévoles</div>
+          <div class="stat-item"><strong>500+</strong> Personnes aidées</div>
+        </div>
+      </div>
+
     </div>
-    <div class="info-content">
-      <p>
-        Les Éclaireurs Solidaires est une association loi 1901 à but non lucratif, engagée pour la solidarité,
-        l'inclusion sociale et le soutien aux personnes en situation de précarité.
-      </p>
-      <p>
-        Nous organisons des actions éducatives, culturelles et humanitaires pour favoriser le vivre-ensemble et l'entraide.
-      </p>
-    </div>
-  </div>
-</section>
+  </section>
+</main>
 
 <%- include('partials/_footer') %>
+
+<style>
+  /* Отступ сверху, чтобы хедер не закрывал контент */
+  .about-page {
+    padding-top: 120px;
+    padding-bottom: 60px;
+    background-color: #f9fafb;
+    min-height: 80vh;
+  }
+
+  .info-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    padding: 0 20px;
+  }
+
+  .info-image img {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  }
+
+  .section-title {
+    color: #4f46e5;
+    margin-bottom: 1.5rem;
+    font-size: 2rem;
+    font-weight: 700;
+  }
+
+  .info-content p {
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+    color: #374151;
+    font-size: 1.05rem;
+  }
+
+  .info-stats {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 2px solid #e5e7eb;
+  }
+
+  .stat-item {
+    background: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    color: #1f2937;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    border: 1px solid #e5e7eb;
+  }
+
+  .stat-item strong {
+    color: #7c3aed;
+    font-size: 1.1rem;
+  }
+
+  /* Адаптивность для мобилок */
+  @media (max-width: 850px) {
+    .info-container {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+    .info-stats {
+      justify-content: center;
+    }
+  }
+</style>

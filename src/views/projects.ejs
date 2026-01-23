@@ -3,6 +3,7 @@
 <head>
     <%- include('partials/_head') %>
     <title>Nos Projets - Les Éclaireurs Solidaires</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
 
@@ -13,50 +14,232 @@
             
             <div class="projects-header">
                 <h1>Nos Projets</h1>
-                <p>Découvrez nos initiatives à long terme et l'impact que nous créons ensemble.</p>
+                <p>Découvrez nos initiatives et l'impact que nous créons ensemble.</p>
             </div>
 
-            <div class="projects-grid">
+            <div class="section-block">
+                <h2 class="section-title title-active">🚀 Projets En Cours</h2>
                 
-                <div class="project-card">
-                    <div class="project-card-image">
-                        <img src="/image/67EEE206-F002-4D95-8516-6B0A5447DFBA.png" alt="Soutien Alimentaire">
+                <% if (typeof projectsEnCours === 'undefined' || projectsEnCours.length === 0) { %>
+                    <p class="empty-msg">Aucun projet en cours pour le moment.</p>
+                <% } else { %>
+                    <div class="projects-grid">
+                        <% projectsEnCours.forEach(project => { %>
+                            <div class="project-card">
+                                <div class="project-card-image">
+                                    <img src="<%= project.image_url || '/image/default.png' %>" alt="<%= project.title %>">
+                                </div>
+                                <div class="project-card-content">
+                                    <span class="project-status status-green">En cours</span>
+                                    <h3 class="project-card-title"><%= project.title %></h3>
+                                    <p class="project-card-description"><%= project.description %></p>
+                                    <div class="project-stats">
+                                        <span><strong>📊 <%= project.impact_text %></strong></span>
+                                    </div>
+                                    <a href="/projects/<%= project.id_project %>" class="project-card-btn">Découvrir le projet</a>
+                                </div>
+                            </div>
+                        <% }); %>
                     </div>
-                    <div class="project-card-content">
-                        <span class="project-status" data-status="En cours">En cours</span>
-                        <h3 class="project-card-title">Soutien Alimentaire Lyon</h3>
-                        <p class="project-card-description">
-                            Chaque semaine, nous distribuons des repas chauds et des paniers alimentaires aux personnes dans le besoin.
-                        </p>
-                        <div class="project-stats">
-                            <span><strong>+1000</strong> repas distribués</span>
-                        </div>
-                        <a href="/projects/1" class="project-card-btn">Découvrir le projet</a>
-                    </div>
-                </div>
+                <% } %>
+            </div>
 
-                <div class="project-card">
-                    <div class="project-card-image">
-                        <img src="/image/370C43FE-2450-48B3-8377-AA439CC51744.png" alt="Éducation Pour Tous">
+            <div class="section-block" style="margin-top: 5rem;">
+                <h2 class="section-title title-finished">🏁 Projets Terminés</h2>
+                
+                <% if (typeof projectsTermines === 'undefined' || projectsTermines.length === 0) { %>
+                    <p class="empty-msg">Aucun projet terminé.</p>
+                <% } else { %>
+                    <div class="projects-grid">
+                        <% projectsTermines.forEach(project => { %>
+                            <div class="project-card card-finished"> 
+                                <div class="project-card-image">
+                                    <img src="<%= project.image_url || '/image/default.png' %>" alt="<%= project.title %>">
+                                </div>
+                                <div class="project-card-content">
+                                    <span class="project-status status-grey">Terminé</span>
+                                    <h3 class="project-card-title"><%= project.title %></h3>
+                                    <p class="project-card-description"><%= project.description %></p>
+                                    <div class="project-stats">
+                                        <span><strong>✅ <%= project.impact_text %></strong></span>
+                                    </div>
+                                    <a href="/projects/<%= project.id_project %>" class="project-card-btn btn-grey">Voir les résultats</a>
+                                </div>
+                            </div>
+                        <% }); %>
                     </div>
-                    <div class="project-card-content">
-                        <span class="project-status" data-status="Terminé">Terminé</span>
-                        <h3 class="project-card-title">Éducation Pour Tous</h3>
-                        <p class="project-card-description">
-                            Un programme de soutien scolaire qui a aidé plus de 50 enfants à améliorer leurs résultats.
-                        </p>
-                        <div class="project-stats">
-                             <span><strong>50+</strong> enfants aidés</span>
-                        </div>
-                        <a href="/projects/2" class="project-card-btn">Voir les résultats</a>
-                    </div>
-                </div>
+                <% } %>
+            </div>
 
-                </div>
         </div>
     </main>
 
     <%- include('partials/_footer') %>
+
+    <style>
+        /* --- ОБЩИЕ НАСТРОЙКИ СТРАНИЦЫ --- */
+        .projects-page-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            /* Отступ сверху 110px, чтобы фиксированный хедер не перекрывал контент */
+            padding: 110px 1.5rem 4rem;
+        }
+
+        .projects-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .projects-header h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800;
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+
+        .projects-header p {
+            color: #6b7280;
+            font-size: 1.1rem;
+        }
+
+        /* --- ЗАГОЛОВКИ СЕКЦИЙ --- */
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #e5e7eb;
+            display: inline-block;
+        }
+        .title-active { color: #4f46e5; border-color: #4f46e5; }
+        .title-finished { color: #4b5563; border-color: #9ca3af; }
+
+        /* --- АДАПТИВНАЯ СЕТКА --- */
+        .projects-grid {
+            display: grid;
+            /* Используем auto-fit для автоматического ряда */
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        /* --- КАРТОЧКА ПРОЕКТА --- */
+        .project-card {
+            background: #ffffff; 
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid #f3f4f6;
+            height: 100%;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(79, 70, 229, 0.15);
+        }
+
+        .card-finished {
+            background: #f9fafb;
+            filter: grayscale(0.2);
+        }
+        
+        .project-card-image img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .project-card-content {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        /* Статусы */
+        .project-status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            align-self: flex-start;
+        }
+        .status-green { background-color: #d1fae5; color: #065f46; }
+        .status-grey { background-color: #e5e7eb; color: #374151; }
+
+        .project-card-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: #111827;
+        }
+
+        .project-card-description {
+            font-size: 1rem;
+            color: #4b5563;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .project-stats {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #4f46e5;
+            margin-bottom: 1.5rem;
+            padding: 10px;
+            background: rgba(79, 70, 229, 0.05);
+            border-radius: 8px;
+        }
+
+        /* Кнопки */
+        .project-card-btn {
+            display: block;
+            text-align: center;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: #ffffff;
+            padding: 12px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .project-card-btn:hover {
+            opacity: 0.9;
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4);
+        }
+
+        .btn-grey {
+            background: #4b5563;
+        }
+
+        /* --- АДАПТИВНОСТЬ ПОД ТЕЛЕФОНЫ --- */
+        @media (max-width: 768px) {
+            .projects-page-container {
+                padding: 100px 1rem 2rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr; /* Одна колонка на мобильных */
+                gap: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+                display: block;
+                text-align: center;
+            }
+
+            .project-card-image img {
+                height: 180px;
+            }
+        }
+    </style>
 
 </body>
 </html>

@@ -14,7 +14,7 @@
             <div class="missions-header">
                 <h1 class="missions-page-title">Découvrez toutes nos missions</h1>
                 
-                <% if (user && user.role && user.role.trim().toLowerCase() === 'admin') { %>
+                <% if (user && user.role && (user.role.toString().toLowerCase() === 'admin' || user.role == 1)) { %>
                     <div style="margin: 20px 0; text-align: center;">
                         <a href="/missions/create" style="background-color:#4f46e5; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold; font-size: 16px;">
                             + Ajouter une nouvelle mission
@@ -34,9 +34,13 @@
                         <label for="city-filter">Ville</label>
                         <select id="city-filter" name="city">
                             <option value="">Toutes les villes</option>
-                            <option value="1" <%= filters.city == '1' ? 'selected' : '' %>>Paris</option>
-                            <option value="2" <%= filters.city == '2' ? 'selected' : '' %>>Lyon</option>
-                            <option value="3" <%= filters.city == '3' ? 'selected' : '' %>>Marseille</option>
+                            <% if (typeof allCities !== 'undefined') { %>
+                                <% allCities.forEach(city => { %>
+                                    <option value="<%= city.city_id %>" <%= filters.city == city.city_id ? 'selected' : '' %>>
+                                        <%= city.city_name %>
+                                    </option>
+                                <% }); %>
+                            <% } %>
                         </select>
                     </div>
 
@@ -44,10 +48,13 @@
                         <label for="category-filter">Catégorie</label>
                         <select id="category-filter" name="category">
                             <option value="">Toutes les catégories</option>
-                            <option value="1" <%= filters.category == '1' ? 'selected' : '' %>>Éducatif</option>
-                            <option value="3" <%= filters.category == '3' ? 'selected' : '' %>>Humanitaire</option>
-                            <option value="4" <%= filters.category == '4' ? 'selected' : '' %>>Environnement</option>
-                            <option value="2" <%= filters.category == '2' ? 'selected' : '' %>>Collecte</option> 
+                            <% if (typeof allCategories !== 'undefined') { %>
+                                <% allCategories.forEach(cat => { %>
+                                    <option value="<%= cat.category_id %>" <%= filters.category == cat.category_id ? 'selected' : '' %>>
+                                        <%= cat.category_name %>
+                                    </option>
+                                <% }); %>
+                            <% } %>
                         </select>
                     </div>
                     <button type="submit" class="filter-btn">Filtrer</button>
@@ -59,11 +66,24 @@
                     <% missions.forEach(mission => { %>
                         <div class="mission-card">
                             <div class="mission-image">
-                                <% if (mission.image_url && mission.image_url.startsWith('http')) { %>
-                                    <img src="<%= mission.image_url %>" alt="<%= mission.title %>">
-                                <% } else { %>
-                                    <img src="/image/<%= mission.image_url %>" alt="<%= mission.title %>">
-                                <% } %>
+                                <% 
+                                   let imgSrc = '/image/default-mission.png';
+                                   if (mission.image_url) {
+                                       if (mission.image_url.startsWith('http')) {
+                                           imgSrc = mission.image_url;
+                                       } else {
+                                           let cleanPath = mission.image_url.startsWith('/') ? mission.image_url.substring(1) : mission.image_url;
+                                           if (cleanPath.startsWith('image/')) {
+                                                imgSrc = '/' + cleanPath;
+                                           } else {
+                                                imgSrc = '/image/' + cleanPath;
+                                           }
+                                       }
+                                   }
+                                %>
+                                <img src="<%= imgSrc %>" 
+                                     alt="<%= mission.title %>"
+                                     onerror="this.onerror=null; this.src='https://placehold.co/600x400?text=Image+Non+Trouvée';">
                             </div>
                             <div class="mission-info">
                                 <h3><%= mission.title %></h3>
@@ -80,7 +100,7 @@
                         </div>
                     <% }); %>
                 <% } else { %>
-                    <p>Aucune mission trouvée pour le moment.</p>
+                    <p style="text-align: center; width: 100%; font-size: 1.2rem; color: #666;">Aucune mission trouvée pour le moment.</p>
                 <% } %>
             </div>
 
@@ -88,6 +108,48 @@
     </main>
 
     <%- include('partials/_footer') %>
+
+    <style>
+        /* Возвращаем оригинальные отступы и стили */
+        .missions-page-container {
+            padding-top: 110px; /* Чтобы хедер не закрывал заголовок */
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-bottom: 50px;
+        }
+        .missions-header { text-align: center; margin-bottom: 40px; }
+        .mission-filters {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: flex-end;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        .filter-group { display: flex; flex-direction: column; gap: 5px; text-align: left; }
+        .missions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .mission-card {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .mission-image img { width: 100%; height: 200px; object-fit: cover; }
+        .mission-info { padding: 20px; }
+        .mission-btn {
+            display: inline-block;
+            margin-top: 15px;
+            background: #4f46e5;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+    </style>
 
 </body>
 </html>

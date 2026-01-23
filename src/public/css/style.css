@@ -1,6 +1,6 @@
 /* =================================
-   1. RESET & GLOBAL STRUCTURE
-   ================================= */
+    1. RESET & GLOBAL STRUCTURE
+    ================================= */
 
 * {
     margin: 0;
@@ -23,8 +23,10 @@ body {
     line-height: 1.6;
     color:#dad6e0cc;
     overflow-x: hidden;
+    
+    /* ФИКС: Отступ для фиксированного хедера (90px) */
+    padding-top: 90px;
 }
-
 
 
 main {
@@ -35,16 +37,14 @@ main {
 }
 
 /* =================================
-   2. AUTHENTICATION PAGES (Sign In / Sign Up 
-   ================================= */
+    2. AUTHENTICATION PAGES (Sign In / Sign Up 
+    ================================= */
 .auth-container {
     display: flex;
     justify-content: center;
     align-items: center;
     flex-grow: 1;
     padding: 2rem;
-   
- 
 }
 
 /* Карточка аутентификации */
@@ -52,7 +52,7 @@ main {
     background:  linear-gradient(135deg, #764ba2 0%, #667eea 100%);
     padding: 2.5rem;
     border-radius: 15px;
-   
+    
     box-shadow: 0 5px 30px rgba(0, 0, 0, 0.15); 
     border: 1px solid #e0e0e0; 
     
@@ -105,7 +105,7 @@ main {
     background-color: #ffffff; 
     border: 2px solid #000000;
     color: #000000; 
-    padding: 12px 100px;
+    padding: 12px 10px;
     width: 100%;
     border-radius: 8px;
     font-size: 1rem;
@@ -160,91 +160,10 @@ main {
     text-decoration: underline;
 }
 
-/* =================================
-   3. HEADER
-   ================================= */
-.header {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    background:rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    z-index: 1000;
-    padding: 1rem 0;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-}
-
-.header.scrolled {
-    background: rgba(255, 255, 255, 0.98);
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
-}
-
-.nav-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 2rem;
-}
-
-.logo-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    overflow: hidden;
-}
-
-.nav-menu {
-    display: flex;
-    list-style: none;
-    gap: 0;
-}
-
-.nav-menu a {
-    text-decoration: none;
-    color: #6b7280;
-    font-weight: 500;
-    padding: 0.75rem 1.5rem;
-    border-radius: 12px;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    position: relative;
-    font-size: 0.95rem;
-}
-
-.nav-menu a:hover {
-    color: #4f46e5;
-    background: rgba(79, 70, 229, 0.08);
-    transform: translateY(-1px);
-}
-
-.mobile-menu-btn {
-    display: none;
-    flex-direction: column;
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 0.5rem;
-}
-
-.mobile-menu-btn span {
-    width: 25px;
-    height: 3px;
-    background: #374151;
-    margin: 2px 0;
-    transition: 0.3s;
-    border-radius: 2px;
-}
 
 /* =================================
-   4. HERO SECTION
-   ================================= */
+    4. HERO SECTION
+    ================================= */
 .hero {
 min-height: 100vh;
 position: relative;
@@ -263,7 +182,6 @@ height: 100%;
 background-size: cover;
 background-position: center;
 z-index: 1;
-
 }
 
 .hero-overlay {
@@ -380,12 +298,12 @@ transform: translateY(0);
 }
 
 /* =================================
-   5. INFO SECTION
-   ================================= */
+    5. INFO SECTION
+    ================================= */
 .info-section {
     padding: 6rem 2rem;
     background-color: #F5F0FF;
- 
+    
     
 }
 
@@ -423,8 +341,8 @@ transform: translateY(0);
 }
 
 /* =================================
-   5. MISSIONS PAGE (Отдельная страница)
-   ================================= */
+    5. MISSIONS PAGE (Отдельная страница)
+    ================================= */
 
 /* Общий контейнер для страницы */
 .missions-page-container {
@@ -511,12 +429,12 @@ transform: translateY(0);
     box-shadow: 0 4px 20px rgba(124, 58, 237, 0.4);
 }
 /* =================================
-   6. MISSIONS SECTION (Тёмный дизайн)
-   ================================= */
+    6. MISSIONS SECTION (Тёмный дизайн)
+    ================================= */
 .missions {
     /* Темный фон, как на скриншоте */
     background: #F5F0FF;
-   
+    
 }
 
 .missions-container {
@@ -611,8 +529,8 @@ transform: translateY(0);
 
 
 /* =================================
-   10. PROJECTS PAGE
-   ================================= */
+    10. PROJECTS PAGE
+    ================================= */
 
 .projects-page-container {
     max-width: 1200px;
@@ -732,8 +650,8 @@ transform: translateY(0);
 }
 
 /* =================================
-   7. FOOTER (Дизайн "Фиолетовое Стекло")
-   ================================= */
+    7. FOOTER (Дизайн "Фиолетовое Стекло")
+    ================================= */
 
 .footer-v2 {
  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
@@ -808,51 +726,61 @@ transform: translateY(0);
 }
 
 .sitemap-links-v2 a:hover {
+ color: #ffffff;
  text-decoration: underline;
 }
 
-/* * ↓↓↓ НОВЫЙ БЛОК CSS для группировки контактов ↓↓↓ */
-.contact-group { /* <-- Добавлено/Изменено для разделения Plan du site и контактов */
-  flex: 1,2; /* Занимает 1 часть места */
-  display: flex;
-  flex-direction: column; /* Карточки контактов идут друг под другом */
-  gap: 1.5rem; /* Отступ между карточками */
- 
+/* --- FOOTER CONTACT STYLES --- */
+.contact-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    flex: 1.2;
 }
 
-/* Карточки контактов */
 .contact-card {
-  
- display: flex;
- align-items: center;
- gap: 1rem;
- padding: 0.30rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1rem 1.5rem !important; /* Внутренние отступы для карточки-стекла */
 }
 
 .contact-card .icon {
- font-size: 1.5rem;
+    font-size: 1.5rem;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.15); /* Подложка под иконку */
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    transition: 0.3s ease;
 }
 
-.contact-card strong {
- font-size: 0.9rem;
- color: #c7d2fe; 
- display: block;
- margin-bottom: 2px;
+/* Эффект при наведении */
+.contact-card:hover .icon {
+    background: #ff6b00; /* Иконка загорается фирменным оранжевым */
+    transform: scale(1.1);
 }
 
-.contact-card p {
- 
- font-size: 1rem;
- font-weight: 500;
+.contact-details strong {
+    display: block;
+    font-size: 0.85rem;
+    color: #c7d2fe; /* Светло-голубой для подписей */
+    margin-bottom: 2px;
 }
 
-.contact-card a {
- color: #ffffff;
- text-decoration: none;
+.contact-details p, 
+.contact-details a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.95rem;
+    line-height: 1.4;
 }
 
-.contact-card a:hover {
- text-decoration: underline;
+.contact-details a:hover {
+    text-decoration: underline;
 }
 
 /* Копирайт */
@@ -864,4 +792,209 @@ transform: translateY(0);
  padding-top: 1.5rem;
  border-top: 1px solid rgba(255, 255, 255, 0.2);
  line-height: 1.6;
+}
+
+/* --- существующие стили --- */
+
+/* --- существующие стили --- */
+
+/* ===================== VARIABLES ===================== */
+:root {
+    --color-primary: #5b42f3;
+    --color-primary-hover: #4a32d1;
+    --color-accent: #ff6b00;
+    --color-bg: #f8fafc;
+    --color-text: #334155;
+    --font-head: 'Fredoka', sans-serif;
+    --font-body: 'Nunito Sans', sans-serif;
+    --header-height: 90px;
+}
+
+/* ===================== GLOBAL ===================== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: var(--font-body);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    padding-top: var(--header-height);
+    min-height: 100vh;
+}
+h1, h2, h3 { font-family: var(--font-head); }
+a { text-decoration: none; color: inherit; }
+
+/* ===================== HERO ===================== */
+.hero {
+    position: relative;
+    width: 100%;
+    height: calc(85vh - var(--header-height));
+    min-height: 560px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    background-color: var(--color-primary);
+    overflow: hidden;
+    padding-bottom: 80px;
+}
+.hero-bg-container {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0;
+}
+.hero-bg-image { width: 100%; height: 100%; object-fit: cover; opacity: 1; }
+.hero-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(30, 27, 75, 0.35);
+}
+.hero-content {
+    position: relative; z-index: 10; padding: 0 20px;
+    max-width: 1000px; width: 100%; margin-top: -50px;
+}
+.hero-title { font-size: 4rem; font-weight: 700; margin-bottom: 20px; line-height: 1.1; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+.hero-text { font-size: 1.3rem; color: #f1f5f9; margin-bottom: 50px; max-width: 850px; margin-left:auto; margin-right:auto; font-weight: 400; text-shadow:0 1px 4px rgba(0,0,0,0.5); }
+
+/* SEARCH */
+.search-wrapper { max-width: 750px; margin: 0 auto; position: relative; }
+.search-form { position: relative; width: 100%; display: flex; align-items: center; }
+.search-input {
+    width: 100%; padding: 20px 30px; padding-right: 170px; border-radius: 50px;
+    background: rgba(0,0,0,0.25); border: 2px solid var(--color-accent); backdrop-filter: blur(4px);
+    color: white; font-size: 1.1rem; outline: none; transition: background 0.3s;
+}
+.search-input::placeholder { color: rgba(255,255,255,0.8); font-weight:300; }
+.search-input:focus { background: rgba(0,0,0,0.4); }
+.search-btn {
+    position: absolute; right:8px; top:8px; bottom:8px;
+    background-color: var(--color-primary); color:white; border:none; border-radius:40px;
+    padding:0 35px; font-weight:700; font-size:1.1rem; cursor:pointer;
+    display:flex; align-items:center; gap:10px; box-shadow:0 4px 10px rgba(0,0,0,0.2);
+    transition: transform 0.2s, background 0.2s;
+}
+.search-btn:hover { background-color: var(--color-primary-hover); transform: translateY(-1px); }
+
+/* ===================== STATS BAR (FIXED) ===================== */
+.stats-overlap-container {
+    position: absolute; 
+    bottom: 0; 
+    left: 0; 
+    width: 100%; 
+    z-index: 20;
+    display: flex; 
+    justify-content: center; 
+    transform: translateY(50%);
+}
+
+.stats-bar {
+    background: white; 
+    width: 90%; 
+    max-width: 1100px; 
+    border-radius: 30px;
+    padding: 30px 50px; 
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    text-align: center;
+}
+
+.stat-item { 
+    flex: 1; 
+    padding: 0 20px; 
+    border-right: 1px solid #e2e8f0; 
+    display: flex;
+    flex-direction: column; /* Элементы выстраиваются в колонку */
+    align-items: center;
+}
+
+.stat-item:last-child { 
+    border-right: none; 
+}
+
+/* СТИЛЬ ДЛЯ БОЛЬШОЙ ЦИФРЫ */
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #5b42f3; /* Ваш фиолетовый цвет */
+    line-height: 1;
+    margin-bottom: 5px;
+}
+
+/* СТИЛЬ ДЛЯ ЗАГОЛОВКА (Solidarité и т.д.) */
+.stat-title { 
+    font-size: 1.2rem; 
+    font-weight: 700; 
+    color: #1e293b; /* Темный цвет для видимости текста */
+    font-family: var(--font-head); 
+    margin-bottom: 5px; 
+}
+
+/* СТИЛЬ ДЛЯ ОПИСАНИЯ */
+.stat-desc { 
+    font-size: 0.85rem; 
+    color: #64748b; 
+    font-weight: 600; 
+    text-transform: uppercase; 
+    letter-spacing: 0.5px; 
+}
+
+/* АДАПТАЦИЯ ДЛЯ МОБИЛЬНЫХ */
+@media(max-width:900px){
+    .stats-bar { 
+        flex-direction: column; 
+        padding: 20px; 
+    }
+    .stat-item { 
+        border-right: none; 
+        border-bottom: 1px solid #e2e8f0; 
+        padding: 15px 0; 
+        width: 100%; 
+    }
+    .stat-item:last-child { border-bottom: none; }
+}
+
+/* MISSIONS SECTION */
+.missions-section { padding:80px 20px; background-color:white; }
+.section-header { text-align:center; margin-bottom:60px; }
+.section-title { font-size:2.5rem; color:var(--color-primary); font-weight:800; margin-bottom:10px; }
+.section-divider { width:80px; height:5px; background-color:var(--color-accent); margin:0 auto; border-radius:10px; }
+.missions-grid { max-width:1200px; margin:0 auto; display:grid; gap:30px; grid-template-columns: repeat(auto-fill, minmax(320px,1fr)); }
+.mission-card {
+    background:white; border-radius:24px; overflow:hidden; border:1px solid #f1f5f9;
+    box-shadow:0 4px 6px -1px rgba(0,0,0,0.05); transition: transform 0.3s, box-shadow 0.3s;
+    display:flex; flex-direction:column;
+}
+.mission-card:hover { transform:translateY(-8px); box-shadow:0 20px 30px -10px rgba(91,66,243,0.15); border-color:#e0e7ff; }
+.mission-image-wrapper { height:240px; position:relative; overflow:hidden; }
+.mission-img { width:100%; height:100%; object-fit:cover; transition:transform 0.5s; }
+.mission-card:hover .mission-img { transform:scale(1.05); }
+.mission-date-badge { position:absolute; top:20px; right:20px; background:white; padding:6px 14px; border-radius:20px; font-size:0.8rem; font-weight:bold; color:var(--color-primary); box-shadow:0 4px 10px rgba(0,0,0,0.1); }
+.mission-content { padding:30px; flex-grow:1; display:flex; flex-direction:column; justify-content:space-between; }
+.mission-location { color:var(--color-accent); font-weight:800; font-size:0.8rem; text-transform:uppercase; margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+.mission-title { font-size:1.4rem; font-weight:800; color:#1e293b; margin-bottom:20px; line-height:1.3; }
+.mission-link { color:var(--color-primary); font-weight:700; font-size:1rem; display:inline-flex; align-items:center; gap:8px; margin-top:auto; }
+
+/* CTA SECTION */
+.cta-section { padding:60px 20px 100px; background-color:white; }
+.cta-box {
+    max-width:1000px; margin:0 auto; background: linear-gradient(120deg, var(--color-primary), #7e22ce);
+    border-radius:40px; padding:70px 40px; text-align:center; color:white;
+    position:relative; overflow:hidden; box-shadow:0 25px 50px -12px rgba(91,66,243,0.4);
+}
+.cta-btn { background-color:white; color:var(--color-primary); padding:18px 45px; border-radius:50px; font-weight:800; font-size:1.1rem; box-shadow:0 10px 20px rgba(0,0,0,0.2); transition: transform 0.2s; }
+.cta-btn:hover { transform:translateY(-3px); background-color:#f8fafc; }
+.cta-circle-1, .cta-circle-2 { position:absolute; border-radius:50%; }
+.cta-circle-1 { top:-100px; left:-100px; width:300px; height:300px; background:rgba(255,255,255,0.1); }
+.cta-circle-2 { bottom:-80px; right:-80px; width:350px; height:350px; background:rgba(255,255,255,0.05); }
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    .hero-title { font-size:3rem; }
+    .stats-bar { flex-direction:column; padding:30px; width:95%; border-radius:20px; }
+    .stat-item { border-right:none; border-bottom:1px solid #e2e8f0; padding:20px 0; width:100%; }
+    .stat-item:last-child { border-bottom:none; }
+    .stats-overlap-container { position:relative; transform:translateY(-50px); margin-bottom:-50px; }
+    .search-input { padding-right:20px; padding-bottom:70px; text-align:center; }
+    .search-btn { position:absolute; width:calc(100% - 16px); bottom:8px; top:auto; right:8px; left:8px; justify-content:center; }
+    .missions-section { padding-top:40px; }
 }

@@ -36,12 +36,12 @@
                         
                       <div class="admin-buttons">
                           <a href="/missions/<%= mission.id_mission %>/edit" class="btn-action btn-edit">
-                            ✏️ Modifier
+                             Modifier
                           </a>
 
                           <form action="/missions/delete/<%= mission.id_mission %>" method="POST" style="display: inline;" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cette mission ?');">
                             <button type="submit" class="btn-action btn-delete">
-                                🗑️ Supprimer
+                                 Supprimer
                             </button>
                           </form>
                       </div>
@@ -62,7 +62,7 @@
                 <% if (user && (user.role.toString().trim().toLowerCase() === 'admin' || user.role == 1) && participations.length > 0) { %>
                   <div class="admin-participations-list">
                     <hr>
-                    <h3>📋 Candidatures reçues (<%= participations.length %>)</h3>
+                    <h3> Candidatures reçues (<%= participations.length %>)</h3>
                     
                     <ul class="candidates-list">
                       <% participations.forEach(p => { %>
@@ -76,7 +76,7 @@
                               </button>
                             </form>
                           <% } else { %>
-                            <span class="status-approved">✨ Approuvé</span>
+                            <span class="status-approved"> Approuvé</span>
                           <% } %>
                         </li>
                       <% }); %>

@@ -1,13 +1,16 @@
-// Файл: src/route/projects.route.js
-
 const express = require("express");
 const router = express.Router();
-const { getProjectsPage } = require("../controller/projects.controller.js");
 
-// GET /projects - Показать главную страницу проектов
-router.get("/", getProjectsPage);
+// Импортируем наш обновленный контроллер
+const projectsController = require("../controller/projects.controller");
 
-// В будущем здесь можно добавить маршруты для отдельных проектов, например:
-// router.get("/:id", getProjectById);
+console.log("🔍 ЧТО ВНУТРИ КОНТРОЛЛЕРА?", projectsController);
+// 1. Главная страница (Список всех проектов)
+// Вызывает функцию getAllProjects, которая берет данные из БД
+router.get("/", projectsController.getAllProjects);
+
+// 2. Страница деталей (Один проект по ID)
+// Например: /projects/1, /projects/5
+router.get("/:id", projectsController.getProjectById);
 
 module.exports = router;

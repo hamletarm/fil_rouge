@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <%- include('partials/_head') %>
+    <title>Mentions Légales - Les Éclaireurs Solidaires</title>
+</head>
+<body>
+
+    <%- include('partials/_header') %>
+
+    <main class="legal-page">
+        <div class="legal-container">
+            
+            <div class="legal-header">
+                <h1> Mentions Légales</h1>
+                <p>Conformément aux dispositions des articles 6-III et 19 de la Loi n° 2004-575 du 21 juin 2004 pour la Confiance dans l'économie numérique (L.C.E.N.).</p>
+            </div>
+
+            <div class="legal-content">
+                
+                <section>
+                    <h2>1. Éditeur du site</h2>
+                    <p>Le site internet <strong>Les Éclaireurs Solidaires</strong> est édité par :</p>
+                    <ul>
+                        <li><strong>Association :</strong> Les Éclaireurs Solidaires (Association loi 1901)</li>
+                        <li><strong>Siège social :</strong> 12 rue de la Fraternité, 75001 Paris, France</li>
+                        <li><strong>Email :</strong> contact@eclaireurs-solidaires.fr</li>
+                        <li><strong>Téléphone :</strong> +33 6 12 34 56 78</li>
+                        <li><strong>Numéro RNA :</strong> W123456789 (Exemple)</li>
+                        <li><strong>Directeur de la publication :</strong> Le Président de l'association</li>
+                    </ul>
+                </section>
+
+                <hr>
+
+                <section>
+                    <h2>2. Hébergement</h2>
+                    <p>Le site est hébergé par :</p>
+                    <ul>
+                        <li><strong>Hébergeur :</strong> [Nom de l'hébergeur, ex: Vercel / OVH / AWS]</li>
+                        <li><strong>Adresse :</strong> [Adresse de l'hébergeur]</li>
+                        <li><strong>Site web :</strong> [Site de l'hébergeur]</li>
+                    </ul>
+                </section>
+
+                <hr>
+
+                <section>
+                    <h2>3. Propriété Intellectuelle</h2>
+                    <p>
+                        L’ensemble de ce site relève de la législation française et internationale sur le droit d’auteur et la propriété intellectuelle. 
+                        Tous les droits de reproduction sont réservés, y compris pour les documents téléchargeables et les représentations iconographiques et photographiques.
+                    </p>
+                    <p>
+                        La reproduction de tout ou partie de ce site sur un support électronique quel qu’il soit est formellement interdite sauf autorisation expresse du directeur de la publication.
+                    </p>
+                </section>
+
+                <hr>
+
+                <section>
+                    <h2>4. Protection des Données (RGPD)</h2>
+                    <p>
+                        Les informations recueillies via les formulaires (inscription, contact) sont enregistrées dans un fichier informatisé par <strong>Les Éclaireurs Solidaires</strong> pour la gestion des membres et des missions.
+                    </p>
+                    <p>
+                        Elles sont conservées pendant une durée de 3 ans et sont destinées uniquement à l'équipe administrative de l'association.
+                    </p>
+                    <p>
+                        Conformément à la loi « informatique et libertés », vous pouvez exercer votre droit d'accès aux données vous concernant et les faire rectifier en contactant : <strong>contact@eclaireurs-solidaires.fr</strong>.
+                    </p>
+                </section>
+
+                <hr>
+
+                <section>
+                    <h2>5. Cookies</h2>
+                    <p>
+                        Ce site utilise des cookies techniques nécessaires au bon fonctionnement de la connexion membre (session). Aucune donnée n'est revendue à des tiers.
+                    </p>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <%- include('partials/_footer') %>
+
+    <style>
+        .legal-page {
+            background-color: #f8fafc;
+            min-height: 80vh;
+            padding: 4rem 1rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .legal-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .legal-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .legal-header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #4f46e5;
+            margin-bottom: 1rem;
+        }
+
+        .legal-header p {
+            color: #64748b;
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .legal-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            border: 1px solid #eef2ff;
+        }
+
+        .legal-content section {
+            margin-bottom: 2rem;
+        }
+
+        .legal-content h2 {
+            font-size: 1.5rem;
+            color: #1e293b;
+            margin-bottom: 1rem;
+            border-left: 4px solid #4f46e5; /* Фиолетовая полоска слева */
+            padding-left: 15px;
+        }
+
+        .legal-content p, .legal-content li {
+            color: #475569;
+            line-height: 1.8;
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+        }
+
+        .legal-content ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .legal-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .legal-content strong {
+            color: #334155;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid #f1f5f9;
+            margin: 2.5rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .legal-content {
+                padding: 1.5rem;
+            }
+            .legal-header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+
+</body>
+</html>

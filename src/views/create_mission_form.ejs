@@ -2,73 +2,187 @@
 <html lang="fr">
 <head>
     <%- include('partials/_head') %>
-    <title>Créer une mission - Les Éclaireurs Solidaires</title>
+    <title>Créer une Mission - Les Éclaireurs Solidaires</title>
 </head>
 <body>
+
     <%- include('partials/_header') %>
 
-    <main>
-        <div class="auth-container">
-            <div class="auth-card">
-                <h1>Créer une nouvelle mission</h1>
+    <main class="create-mission-page">
+        <div class="form-container">
+            
+            <h2 class="form-title">✨ Créer une nouvelle mission</h2>
+            <p class="form-subtitle">Remplissez les détails ci-dessous pour ajouter une mission.</p>
+
+            <form action="/missions/create" method="POST" class="mission-form">
                 
-                <form action="/missions/create" method="POST">
-                    
-                    <div class="form-group">
-                        <label for="title">Titre de la mission</label>
-                        <input type="text" id="title" name="title" placeholder="Ex: Collecte alimentaire" required>
-                    </div>
+                <!-- 1. Название -->
+                <div class="form-group">
+                    <label for="title">Titre de la mission</label>
+                    <input type="text" id="title" name="title" required placeholder="Ex: Collecte alimentaire">
+                </div>
 
-                    <div class="form-group">
-                        <label for="description">Description complète</label>
-                        <textarea id="description" name="description" rows="5" placeholder="Détails de la mission..." required></textarea>
-                    </div>
+                <!-- 2. Описание -->
+                <div class="form-group">
+                    <label for="description">Description complète</label>
+                    <textarea id="description" name="description" rows="4" required placeholder="Détails de la mission..."></textarea>
+                </div>
 
+                <div class="form-row">
+                    <!-- 3. Дата -->
                     <div class="form-group">
                         <label for="date_mission">Date de la mission</label>
-                        <input type="datetime-local" id="date_mission" name="date_mission" required>
+                        <input type="date" id="date_mission" name="date_mission" required>
                     </div>
 
+                    <!-- 4. Место (Улица) -->
                     <div class="form-group">
                         <label for="location">Lieu précis</label>
-                        <input type="text" id="location" name="location" placeholder="Ex: 12 rue de la Paix" required>
+                        <input type="text" id="location" name="location" required placeholder="Ex: 12 rue de la Paix">
+                    </div>
+                </div>
+
+                <!-- 5. URL Картинки (То, что ты просил!) -->
+                <div class="form-group">
+                    <label for="image_url">Nom de l'image (ou URL)</label>
+                    <input type="text" id="image_url" name="image_url" placeholder="Ex: charity-green.png">
+                    <small style="color: rgba(255,255,255,0.7); font-size: 0.8rem;">
+                        * Copiez le nom du fichier depuis votre dossier "image"
+                    </small>
+                </div>
+
+                <div class="form-row">
+                    <!-- 6. Город -->
+                    <div class="form-group">
+                        <label for="city">Ville</label>
+                        <select id="city" name="city" required>
+                            <option value="">-- Choisir une ville --</option>
+                            <% if (typeof allCities !== 'undefined') { %>
+                                <% allCities.forEach(city => { %>
+                                    <option value="<%= city.city_id %>"><%= city.city_name %></option>
+                                <% }); %>
+                            <% } %>
+                        </select>
                     </div>
 
+                    <!-- 7. Категория -->
                     <div class="form-group">
-                        <label for="image_url">URL de l'image</label>
-                        <input type="text" id="image_url" name="image_url" placeholder="Ex: image1.jpg" required>
+                        <label for="category">Catégorie</label>
+                        <select id="category" name="category" required>
+                            <option value="">-- Choisir une catégorie --</option>
+                            <% if (typeof allCategories !== 'undefined') { %>
+                                <% allCategories.forEach(cat => { %>
+                                    <option value="<%= cat.category_id %>"><%= cat.category_name %></option>
+                                <% }); %>
+                            <% } %>
+                        </select>
                     </div>
+                </div>
 
-                    <div class="form-group">
-                      <label for="city">Ville :</label>
-                      <select id="city" name="city" required>
-                        <option value="">-- Choisir une ville --</option>
-                        <% allCities.forEach(city => { %>
-                          <option value="<%= city.city_id %>">
-                            <%= city.city_name %>
-                          </option>
-                        <% }); %>
-                      </select>
-                    </div>
+                <button type="submit" class="btn-submit">Publier la mission</button>
+            </form>
 
-                    <div class="form-group">
-                      <label for="category">Catégorie :</label>
-                      <select id="category" name="category" required>
-                        <option value="">-- Choisir une catégorie --</option>
-                        <% allCategories.forEach(category => { %>
-                          <option value="<%= category.category_id %>">
-                            <%= category.category_name %>
-                          </option>
-                        <% }); %>
-                      </select>
-                    </div>
-                    
-                    <button type="submit">Créer la mission</button>
-                </form>
-            </div>
         </div>
     </main>
 
     <%- include('partials/_footer') %>
+
+    <style>
+        .create-mission-page {
+            background-color: #f8fafc;
+            min-height: 90vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem 1rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .form-container {
+            /* Фиолетовый градиентный фон карточки */
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            padding: 3rem;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 600px;
+            box-shadow: 0 20px 40px rgba(79, 70, 229, 0.2);
+            color: white;
+        }
+
+        .form-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-subtitle {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 600px) {
+            .form-row { grid-template-columns: 1fr; }
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: none;
+            font-size: 1rem;
+            font-family: inherit;
+            background-color: rgba(255, 255, 255, 0.95); /* Почти белый фон полей */
+            color: #1f2937;
+            outline: none;
+            transition: all 0.3s ease;
+            box-sizing: border-box; /* Важно для отступов */
+        }
+
+        input:focus, select:focus, textarea:focus {
+            background-color: white;
+            box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Кнопка */
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background-color: white;
+            color: #4f46e5;
+            font-weight: 800;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            background-color: #f3f4f6;
+        }
+    </style>
+
 </body>
 </html>

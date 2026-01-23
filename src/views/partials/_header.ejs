@@ -4,9 +4,18 @@
       <img src="/image/mainlogo1.png" alt="Logo Les Éclaireurs Solidaires">
       <span>Les Éclaireurs Solidaires</span>
     </a>
-    <nav>
+
+    <input type="checkbox" id="menu-toggle" class="menu-toggle">
+    <label for="menu-toggle" class="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
+
+    <nav class="nav-menu">
       <ul>
         <li><a href="/">Accueil</a></li>
+        <li><a href="/about">À propos</a></li>
         <li><a href="/missions">Missions</a></li>
         <li><a href="/projects">Projets</a></li>
 
@@ -14,15 +23,16 @@
           
           <% if (user.role === 'Admin' || user.role === 'admin') { %>
             <li>
-              <a href="/auth/admin/create" class="admin-btn">
-                👑 Créer Admin
-              </a>
+              <a href="/auth/admin/create" class="admin-btn">Créer Admin</a>
             </li>
           <% } %>
 
           <li class="user-greeting">
-            Bonjour, <%= user.surname || user.name || 'Utilisateur' %> !
+            <a href="/user/profile" class="profile-link" title="Voir mon profil">
+              👤 <span><%= user.surname || user.name || 'Mon Profil' %></span>
+            </a>
           </li>
+
           <li><a href="/auth/logout" class="logout-btn">Déconnexion</a></li>
 
         <% } else { %>
@@ -35,43 +45,51 @@
 </header>
 
 <style>
-  /* Стили добавлены в EJS... */
+  /* --- БАЗОВЫЕ НАСТРОЙКИ --- */
   .navbar {
     background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
-    position: sticky;
+    position: fixed; 
     top: 0;
-    z-index: 1000;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    z-index: 9999; 
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2); 
+    min-height: 90px;
+    display: flex;
+    align-items: center;
   }
 
   .navbar .container {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0.8rem 2rem;
-    max-width: 1200px;
+    padding: 0 2rem;
+    max-width: 1400px;
     margin: 0 auto;
+    width: 100%;
   }
 
   .navbar .logo {
-    font-size: 2.0rem;
-    font-weight: 700;
+    font-size: 1.5rem;
+    font-weight: 800;
     color: #ffffff;
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 1rem;
     text-decoration: none;
+    flex-shrink: 0;
+    z-index: 10001; /* Чтобы логотип был поверх меню */
   }
 
   .navbar .logo img {
-    height: 70px;
+    height: 50px;
     width: auto;
   }
 
+  /* --- СПИСОК МЕНЮ --- */
   .navbar ul {
     list-style: none;
     display: flex;
-    gap: 1.5rem;
+    gap: 1.5rem; 
     align-items: center;
     margin: 0;
     padding: 0;
@@ -79,82 +97,112 @@
 
   .navbar a {
     text-decoration: none;
-    color: #ffffff;
-    transition: color 0.3s ease;
-    padding: 0.5rem 0;
-    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.85);
+    transition: all 0.2s ease;
+    padding: 0.5rem 0.8rem;
+    font-size: 0.95rem; 
+    font-weight: 500;
+    border-radius: 6px;
   }
 
   .navbar a:hover {
-    color: #667eea;
-  }
-
-  /* --- Стиль для кнопки Админа (НОВОЕ) --- */
-.admin-btn {
-    background-color: rgba(255, 255, 255, 0.15); /* Прозрачный белый */
-    border: 1px solid rgba(255, 255, 255, 0.5); /* Полупрозрачная рамка */
-    padding: 6px 12px !important;
-    border-radius: 6px;
-    font-size: 0.9rem !important;
-    font-weight: bold;
-    backdrop-filter: blur(5px); /* Эффект стекла */
-    transition: all 0.3s ease;
-  }
-  .admin-btn:hover {
-    background-color: #ffffff; /* Становится белой при наведении */
-    color: #4f46e5 !important; /* Текст становится фиолетовым */
-    transform: translateY(-2px);
-  }
-
-  /* --- Анимация приветствия --- */
-  .user-greeting {
-    opacity: 0;
-    animation: fadeIn 1s ease-in-out forwards;
-    font-weight: 500;
     color: #ffffff;
+    background: rgba(255, 255, 255, 0.15); 
   }
 
-  @keyframes fadeIn {
-    from {
-      opacity: 0;
-      transform: translateY(-5px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+  /* --- КНОПКИ (ПРОФИЛЬ, АДМИН, ВХОД) --- */
+  .profile-link {
+    font-weight: 700 !important;
+    background: rgba(255, 255, 255, 0.25); 
+    padding: 8px 18px !important;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
 
-  /* --- Кнопки действий --- */
-  .login-btn,
+  .admin-btn {
+    border: 2px solid #ffffff;
+    padding: 8px 18px !important;
+    border-radius: 50px;
+    font-weight: 700 !important;
+  }
+
+  .login-btn {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 50px;
+    padding: 10px 20px !important;
+  }
+
   .signup-btn {
-    padding: 8px 15px;
-    border-radius: 5px;
-    font-weight: 600;
-    text-transform: uppercase;
-    font-size: 0.9rem;
-    letter-spacing: 0.5px;
+    background: white;
+    color: #4f46e5 !important;
+    border-radius: 50px;
+    padding: 10px 20px !important;
+    font-weight: 700;
   }
 
-  .login-btn:hover {
-    opacity: 0.9;
-    box-shadow: 0 4px 10px rgba(118, 75, 162, 0.3);
+  .logout-btn { color: #ffcccc !important; }
+
+  /* --- МОБИЛЬНЫЙ БУРГЕР (СКРЫТ ПО УМОЛЧАНИЮ) --- */
+  .menu-toggle { display: none; }
+  
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+    z-index: 10001;
+    padding: 10px;
   }
 
-  .signup-btn:hover {
-    opacity: 0.9;
-    box-shadow: 0 4px 10px rgba(118, 75, 162, 0.3);
+  .hamburger span {
+    display: block;
+    width: 28px;
+    height: 3px;
+    background: white;
+    border-radius: 2px;
+    transition: 0.3s;
   }
 
-  /* --- Кнопка выхода --- */
-  .logout-btn {
-    color: #ffcccc;
-    font-weight: 500;
-    transition: color 0.3s;
-  }
+  /* --- АДАПТИВНОСТЬ (MOBILE & TABLET) --- */
+  @media (max-width: 1024px) {
+    .hamburger { display: flex; }
 
-  .logout-btn:hover {
-    color: #ffffff;
-    text-decoration: underline;
+    .navbar .logo span { display: none; } /* Оставляем только иконку на мобильных */
+
+    .nav-menu {
+      position: fixed;
+      top: 0;
+      right: -100%; /* Спрятано справа */
+      width: 80%; /* Занимает 80% ширины экрана */
+      height: 100vh;
+      background: #4f46e5;
+      box-shadow: -10px 0 30px rgba(0,0,0,0.3);
+      padding-top: 100px;
+      transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .navbar ul {
+      flex-direction: column;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .navbar a { font-size: 1.2rem; width: 80%; text-align: center; }
+
+    /* Показ меню при клике */
+    .menu-toggle:checked ~ .nav-menu {
+      right: 0;
+    }
+
+    /* Анимация бургера в Крестик */
+    .menu-toggle:checked + .hamburger span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+    .menu-toggle:checked + .hamburger span:nth-child(2) { opacity: 0; }
+    .menu-toggle:checked + .hamburger span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+    
+    .profile-link span { display: inline; } /* Возвращаем имя в бургере */
   }
 </style>

@@ -9,50 +9,153 @@
     <%- include('partials/_header') %>
 
     <main>
-        <div class="signup-container" style="max-width: 500px; margin: 4rem auto; padding: 2rem;">
-            <h2 style="text-align: center; margin-bottom: 2rem;">👑 Créer un nouvel Admin</h2>
-
-            <% if (typeof successMessage !== 'undefined' && successMessage) { %>
-                <div class="alert success" style="background: #d4edda; color: #155724; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
-                    <%= successMessage %>
-                </div>
-            <% } %>
-
-            <% if (typeof error !== 'undefined' && error) { %>
-                <div class="alert error" style="background: #f8d7da; color: #721c24; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
-                    <%= error %>
-                </div>
-            <% } %>
-
-            <form action="/auth/admin/create" method="POST" class="signup-form">
+        <div class="auth-container">
+            <div class="auth-card-purple">
                 
-                <div class="form-group">
-                    <label>Prénom</label>
-                    <input type="text" name="name" required placeholder="Prénom de l'admin">
-                </div>
+                <h2 class="auth-title">Créer un Admin</h2>
 
-                <div class="form-group">
-                    <label>Nom</label>
-                    <input type="text" name="surname" required placeholder="Nom de l'admin">
-                </div>
+                <% if (typeof successMessage !== 'undefined' && successMessage) { %>
+                    <div class="alert-message success">
+                        <%= successMessage %>
+                    </div>
+                <% } %>
 
-                <div class="form-group">
-                    <label>Email</label>
-                    <input type="email" name="email" required placeholder="email@admin.com">
-                </div>
+                <% if (typeof error !== 'undefined' && error) { %>
+                    <div class="alert-message error">
+                        <%= error %>
+                    </div>
+                <% } %>
 
-                <div class="form-group">
-                    <label>Mot de passe temporaire</label>
-                    <input type="password" name="password" required placeholder="******">
-                </div>
+                <form action="/auth/admin/create" method="POST">
+                    
+                    <div class="form-group">
+                        <label>Prénom</label>
+                        <input type="text" name="name" required placeholder="" class="white-input">
+                    </div>
 
-                <button type="submit" class="submit-btn" style="background: #dc2626; margin-top: 1rem;">
-                    Créer l'Administrateur
-                </button>
-            </form>
+                    <div class="form-group">
+                        <label>Nom</label>
+                        <input type="text" name="surname" required placeholder="" class="white-input">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" name="email" required placeholder="" class="white-input">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Mot de passe temporaire</label>
+                        <input type="password" name="password" required placeholder="" class="white-input" minlength="6">
+                    </div>
+
+                    <button type="submit" class="btn-white">Créer l'Administrateur</button>
+                </form>
+
+            </div>
         </div>
     </main>
 
     <%- include('partials/_footer') %>
+
+    <style>
+        /* Центрирование карточки на странице */
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+            padding: 20px;
+            background-color: #f8f9fa; /* Светлый фон страницы */
+        }
+
+        /* Фиолетовая карточка (Градиент) */
+        .auth-card-purple {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* Твой фиолетовый градиент */
+            /* Или тот, что в шапке: background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); */
+            padding: 3rem;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 450px;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+
+        .auth-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: white;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: #e0e7ff; /* Светло-голубой текст лейблов */
+        }
+
+        /* Белые поля ввода (как на скриншоте) */
+        .white-input {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: none;
+            background-color: white;
+            font-size: 1rem;
+            color: #333;
+            outline: none;
+            box-sizing: border-box; /* Важно, чтобы padding не ломал ширину */
+        }
+
+        .white-input:focus {
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Белая кнопка с фиолетовым текстом */
+        .btn-white {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            background-color: white;
+            color: #4f46e5; /* Фиолетовый текст */
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: transform 0.2s;
+        }
+
+        .btn-white:hover {
+            transform: translateY(-2px);
+            background-color: #f0f0f0;
+        }
+
+        /* Сообщения */
+        .alert-message {
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        .alert-message.success {
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 1px solid white;
+            color: white;
+        }
+        .alert-message.error {
+            background-color: rgba(239, 68, 68, 0.2);
+            border: 1px solid #ef4444;
+            color: #fee2e2;
+        }
+    </style>
+
 </body>
 </html>

@@ -8,20 +8,23 @@
         <h3>Plan du site</h3>
         <ul class="sitemap-links-v2">
           <li><a href="/">Accueil</a></li>
-          <li><a href="/#about">À propos</a></li>
-          <li><a href="/projects">Projets</a></li>
+          <li><a href="/missions">Toutes les Missions</a></li> 
+          <li><a href="/projects">Nos Projets</a></li>
           <li><a href="/contact">Contact</a></li>
-          <li><a href="/qui-sommes-nous">Qui sommes-nous ?</a></li>
-          <li><a href="/missions">Missions récentes</a></li>
-          <li><a href="#">Recherche la mission</a></li>
-          <li><a href="#">Mentions légales</a></li>
+          <li><a href="/about">À propos</a></li>
+          <% if (typeof user !== 'undefined' && user) { %>
+             <li><a href="/user/profile">Mon Profil</a></li>
+          <% } else { %>
+             <li><a href="/auth/signin">Connexion</a></li>
+          <% } %>
+          <li><a href="/mentions-legales">Mentions légales</a></li>
         </ul>
       </div>
 
       <div class="contact-group">
 
         <div class="footer-glass-card contact-card">
-          <span class="icon">📍</span>
+          <span class="icon"><i class="fas fa-map-marker-alt"></i></span>
           <div class="contact-details">
             <strong>Adresse :</strong>
             <p>Association Éclaireurs Solidaires<br>12 rue de la Fraternité, 75001 Paris, France</p>
@@ -29,7 +32,7 @@
         </div>
 
         <div class="footer-glass-card contact-card">
-          <span class="icon">✉️</span>
+          <span class="icon"><i class="fas fa-envelope"></i></span>
           <div class="contact-details">
             <strong>Email :</strong>
             <p><a href="mailto:contact@eclaireurs-solidaires.fr">contact@eclaireurs-solidaires.fr</a></p>
@@ -37,16 +40,19 @@
         </div>
 
         <div class="footer-glass-card contact-card">
-          <span class="icon">📞</span>
+          <span class="icon"><i class="fas fa-phone-alt"></i></span>
           <div class="contact-details">
             <strong>Téléphone :</strong>
             <p><a href="tel:+33612345678">+33 6 12 34 56 78</a></p>
           </div>
         </div>
 
-      </div> </div> <div class="copyright-v2">
+      </div> 
+    </div> 
+
+    <div class="copyright-v2">
       <p>
-        Tous Les Contenus Présents Sur Ce Site...
+        Tous les contenus présents sur ce site (textes, images, logos) sont la propriété exclusive des Éclaireurs Solidaires.
       </p>
       <p>&copy; <%= new Date().getFullYear() %> Les Éclaireurs Solidaires. Tous droits réservés.</p>
     </div>

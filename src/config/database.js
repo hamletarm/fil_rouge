@@ -6,7 +6,7 @@ dotenv.config();
 const pool = mysql.createPool({
   host: process.env.DB_HOST || "localhost",
   user: process.env.DB_USER || "root",
-  password_hash: process.env.DB_PSWD || "",
+  password: process.env.DB_PSWD || "", // ИСПРАВЛЕНО: было password_hash
   database: process.env.DB_NAME || "les_eclaireurs_solidaires",
   port: process.env.DB_PORT || 3306,
   waitForConnections: true,
@@ -15,13 +15,14 @@ const pool = mysql.createPool({
   charset: "utf8mb4"
 });
 
+// Проверка подключения
 (async () => {
   try {
     const conn = await pool.getConnection();
-    console.log("MySQL connection established successfully");
+    console.log("✅ MySQL connection established successfully");
     conn.release();
   } catch (err) {
-    console.error("MySQL connection error:", err.message);
+    console.error("❌ MySQL connection error:", err.message);
   }
 })();
 

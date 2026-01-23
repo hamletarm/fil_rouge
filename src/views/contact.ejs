@@ -1,14 +1,249 @@
-<%- include('partials/_head') %>
-<%- include('partials/_header') %>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <%- include('partials/_head') %>
+    <title>Contact - Les Éclaireurs Solidaires</title>
+</head>
+<body>
 
-<section class="contact-section">
-  <h2>Contactez-nous</h2>
-  <form class="contact-form">
-    <input type="text" placeholder="Nom complet" required>
-    <input type="email" placeholder="Email" required>
-    <textarea placeholder="Votre message..." required></textarea>
-    <button type="submit">Envoyer</button>
-  </form>
-</section>
+    <%- include('partials/_header') %>
 
-<%- include('partials/_footer') %>
+    <main class="contact-page">
+        <div class="contact-container">
+            
+            <div class="contact-header">
+                <h1> Contactez-nous</h1>
+                <p>Une question ? Une proposition ? Notre équipe est là pour vous répondre.</p>
+            </div>
+
+            <div class="contact-grid">
+                
+                <div class="contact-info-card">
+                    <h3>Nos Coordonnées</h3>
+                    
+                    <div class="info-item">
+                        <span class="icon">📍</span>
+                        <div class="info-text">
+                            <strong>Adresse :</strong>
+                            <p>12 rue de la Fraternité<br>75001 Paris, France</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="icon">✉️</span>
+                        <div class="info-text">
+                            <strong>Email :</strong>
+                            <p><a href="mailto:contact@eclaireurs-solidaires.fr">contact@eclaireurs-solidaires.fr</a></p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="icon">📞</span>
+                        <div class="info-text">
+                            <strong>Téléphone :</strong>
+                            <p><a href="tel:+33612345678">+33 6 12 34 56 78</a></p>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <h3>Horaires d'ouverture</h3>
+                    <p class="hours">Lundi - Vendredi : <strong>9h00 - 18h00</strong></p>
+                </div>
+
+                <div class="contact-form-card">
+                    <h3>Envoyez-nous un message</h3>
+                    
+                    <% if (typeof successMessage !== 'undefined' && successMessage) { %>
+                        <div style="background: #d1fae5; color: #065f46; padding: 15px; border-radius: 8px; margin-bottom: 20px; font-weight: 500; border: 1px solid #a7f3d0;">
+                            ✅ <%= successMessage %>
+                        </div>
+                    <% } %>
+                    
+                    <% if (typeof errorMessage !== 'undefined' && errorMessage) { %>
+                        <div style="background: #fee2e2; color: #991b1b; padding: 15px; border-radius: 8px; margin-bottom: 20px; font-weight: 500; border: 1px solid #fca5a5;">
+                            ⚠️ <%= errorMessage %>
+                        </div>
+                    <% } %>
+
+                    <form action="/contact" method="POST">
+                        <div class="form-group">
+                            <label for="name">Nom complet</label>
+                            <input type="text" id="name" name="name" placeholder="Votre nom" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="Votre email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Sujet</label>
+                            <input type="text" id="subject" name="subject" placeholder="Sujet de votre message">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" placeholder="Comment pouvons-nous vous aider ?" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-send">Envoyer le message</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <%- include('partials/_footer') %>
+
+    <style>
+        .contact-page {
+            background-color: #f8fafc;
+            min-height: 80vh;
+            padding: 4rem 1rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .contact-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .contact-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .contact-header h1 {
+            font-size: 2.8rem;
+            color: #4f46e5;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-header p {
+            color: #64748b;
+            font-size: 1.2rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 2.5rem;
+        }
+
+        @media (max-width: 850px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .contact-info-card, .contact-form-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid #f1f5f9;
+        }
+
+        .contact-info-card h3, .contact-form-card h3 {
+            color: #1e293b;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 1.8rem;
+        }
+
+        .info-item .icon {
+            font-size: 1.5rem;
+            background: #eef2ff;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .info-text strong {
+            display: block;
+            color: #334155;
+            margin-bottom: 2px;
+        }
+
+        .info-text p, .info-text a {
+            margin: 0;
+            color: #475569;
+            text-decoration: none;
+            font-size: 1.05rem;
+        }
+        
+        .info-text a:hover {
+            color: #4f46e5;
+            text-decoration: underline;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid #e2e8f0;
+            margin: 2rem 0;
+        }
+
+        .hours {
+            font-size: 1.1rem;
+            color: #475569;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            box-sizing: border-box;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .btn-send {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1.1rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-send:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(79, 70, 229, 0.3);
+        }
+    </style>
+
+</body>
+</html>

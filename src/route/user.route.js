@@ -1,17 +1,11 @@
 const express = require("express");
 const router = express.Router();
 
-// Middleware для проверки авторизации
-const isAuthenticated = (req, res, next) => {
-  if (!req.session.user) {
-    return res.redirect("/signin");
-  }
-  next();
-};
+// Импортируем наш контроллер
+const userController = require("../controller/user.ctrl");
 
-// Профиль пользователя
-router.get("/profile", isAuthenticated, (req, res) => {
-  res.render("user_profile", { user: req.session.user });
-});
+// Маршрут: /user/profile
+// Логика теперь лежит внутри userController.getUserProfile
+router.get("/profile", userController.getUserProfile);
 
 module.exports = router;

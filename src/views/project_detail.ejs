@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <%- include('partials/_head') %>
+    <title><%= project.title %> - Détails</title>
+</head>
+<body>
+
+    <%- include('partials/_header') %>
+
+    <main style="padding: 4rem 2rem; max-width: 900px; margin: 0 auto; min-height: 80vh;">
+        
+        <a href="/projects" style="text-decoration: none; color: #4f46e5; font-weight: bold; display: inline-flex; align-items: center; gap: 5px;">
+            ← Retour aux projets
+        </a>
+
+        <h1 style="font-size: 3rem; margin-top: 1rem; color: #1f2937; line-height: 1.2;"><%= project.title %></h1>
+        
+        <div style="margin: 2rem 0;">
+            <img src="<%= project.image_url %>" alt="<%= project.title %>" style="width: 100%; border-radius: 20px; max-height: 450px; object-fit: cover; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+        </div>
+
+        <div style="background: white; padding: 2.5rem; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); border: 1px solid #f3f4f6;">
+            <div style="margin-bottom: 2rem;">
+                <span style="background: #e0e7ff; color: #4338ca; padding: 6px 16px; border-radius: 20px; font-weight: bold; font-size: 0.9rem;">
+                    <%= project.status %>
+                </span>
+                <span style="margin-left: 15px; color: #4b5563; font-weight: 600; font-size: 1rem;">
+                    🎯 Impact : <span style="color: #4f46e5;"><%= project.impact_text %></span>
+                </span>
+            </div>
+
+            <p style="font-size: 1.2rem; line-height: 1.8; color: #374151;">
+                <%= project.description %>
+            </p>
+        </div>
+
+    </main>
+
+    <%- include('partials/_footer') %>
+
+</body>
+</html>
