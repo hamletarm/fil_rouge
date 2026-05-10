@@ -41,6 +41,9 @@ app.use(express.static(path.join(__dirname, "src/public")));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
+// Sécurisation globale de l'application avant la mise en production
+// Validation des entrées, nettoyage des routes et optimisation de la gestion des sessions
+
 // --- КОНФИГУРАЦИЯ СЕССИИ ---
 app.use(
     session({
